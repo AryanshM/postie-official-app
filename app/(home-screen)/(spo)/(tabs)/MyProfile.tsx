@@ -1,11 +1,8 @@
-import { View, Text } from 'react-native'
-import React from 'react'
-import MyProfile from '@/app/(services)/(profile)/MyProfile'
+import { View, Text } from "react-native";
+import React from "react";
+import MyProfile from "@/app/(services)/(profile)/MyProfile";
 const MyProfilePage = () => {
-  return (
-    <MyProfile/>
+  return <MyProfile />;
+};
 
-  )
-}
-
-export default MyProfilePage
+export default MyProfilePage;

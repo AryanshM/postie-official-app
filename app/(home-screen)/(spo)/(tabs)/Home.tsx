@@ -130,7 +130,6 @@ const Home = () => {
   };
 
   const services = [
-    
     {
       title: "Create cartons",
       image: images.banner2,

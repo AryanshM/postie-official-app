@@ -1,11 +1,7 @@
 import { View, Text } from "react-native";
 import React, { useState } from "react";
 import { useFonts } from "expo-font";
-import {
-  red100,
-  white,
-} from "react-native-paper/lib/typescript/styles/themes/v2/colors";
-import { TextInput } from "react-native-paper";
+import { TextInput } from "react-native";
 import { TouchableOpacity } from "react-native";
 import { ScrollView } from "react-native";
 import { useRouter } from "expo-router";
@@ -86,18 +82,17 @@ const Details = () => {
     <View className="w-full">
       <ScrollView>
         <View
-          
           style={{
             backgroundColor: "#F5F5F5",
           }}
         >
           <View className="flex-row items-center">
-            <TouchableOpacity style={{marginBottom:23}}
+            <TouchableOpacity
+              style={{ marginBottom: 23 }}
               onPress={() => {
                 router.replace("/(home-screen)/(spo)/(tabs)/Home");
               }}
-            >       
-            
+            >
               <Text
                 style={{
                   fontSize: 50,
@@ -115,41 +110,38 @@ const Details = () => {
             </View>
           </View>
 
-
-
           <View className="items-center w-full">
-          <Text
-            style={{ fontFamily: "PoppinsBold" }}
-            className="text-xl mt-4 text-center"
-          >
-            {" "}
-            Consignment Id - {consignmentID}
-          </Text>
-
-          <TouchableOpacity onPress={handleGenerateQR}>
-            {/* generate qr details */}
-            <View
-              style={{
-                borderStyle: "dashed",
-                borderColor: "black",
-                borderWidth: 2,
-                marginTop: 40,
-                width: 225,
-                height: 225,
-              }}
-              className="items-center justify-center"
+            <Text
+              style={{ fontFamily: "PoppinsBold" }}
+              className="text-xl mt-4 text-center"
             >
-              <Text
-                className="color-red-500 text-center text-2xl"
-                style={{
-                  fontFamily: "PoppinsBold",
-                }}
-              >
-                Generate QR code
-              </Text>
-            </View>
-          </TouchableOpacity>
+              {" "}
+              Consignment Id - {consignmentID}
+            </Text>
 
+            <TouchableOpacity onPress={handleGenerateQR}>
+              {/* generate qr details */}
+              <View
+                style={{
+                  borderStyle: "dashed",
+                  borderColor: "black",
+                  borderWidth: 2,
+                  marginTop: 40,
+                  width: 225,
+                  height: 225,
+                }}
+                className="items-center justify-center"
+              >
+                <Text
+                  className="color-red-500 text-center text-2xl"
+                  style={{
+                    fontFamily: "PoppinsBold",
+                  }}
+                >
+                  Generate QR code
+                </Text>
+              </View>
+            </TouchableOpacity>
           </View>
 
           {/* details */}
@@ -173,11 +165,14 @@ const Details = () => {
                 </Text>
 
                 <TextInput
-                  className="text-xl"
+                  className="text-xl p-3"
                   style={{
                     backgroundColor: "transparent",
                     fontFamily: "PoppinsRegular",
                     marginHorizontal: 40,
+                    borderStyle: "solid",
+                    borderWidth: 1,
+                    borderRadius: 10,
                   }}
                   editable={editButton}
                 >
@@ -196,11 +191,15 @@ const Details = () => {
                 </Text>
 
                 <TextInput
-                  className="text-xl"
+                  className="text-xl p-3"
                   style={{
                     backgroundColor: "transparent",
                     fontFamily: "PoppinsRegular",
-                    marginHorizontal: 5,
+                    marginHorizontal: 40,
+                    borderStyle: "solid",
+                    borderWidth: 1,
+                    borderRadius: 10,
+                    borderColor: "#D3D3D3",
                   }}
                   editable={editButton}
                 >
@@ -218,11 +217,15 @@ const Details = () => {
             </Text>
 
             <TextInput
-              className="text-xl"
+              className="text-xl p-3"
               style={{
                 backgroundColor: "transparent",
                 fontFamily: "PoppinsRegular",
                 marginHorizontal: 40,
+                borderStyle: "solid",
+                borderWidth: 1,
+                borderRadius: 10,
+                borderColor: "#D3D3D3",
               }}
               editable={editButton}
             >
@@ -238,11 +241,15 @@ const Details = () => {
             </Text>
 
             <TextInput
-              className="text-xl"
+              className="text-xl p-3"
               style={{
                 backgroundColor: "transparent",
                 fontFamily: "PoppinsRegular",
                 marginHorizontal: 40,
+                borderStyle: "solid",
+                borderWidth: 1,
+                borderRadius: 10,
+                borderColor: "#D3D3D3",
               }}
               editable={editButton}
             >
@@ -263,11 +270,15 @@ const Details = () => {
               </Text>
 
               <TextInput
-                className="text-xl"
+                className="text-xl p-3"
                 style={{
                   backgroundColor: "transparent",
                   fontFamily: "PoppinsRegular",
                   marginHorizontal: 40,
+                  borderStyle: "solid",
+                  borderWidth: 1,
+                  borderRadius: 10,
+                  borderColor: "#D3D3D3",
                 }}
                 editable={editButton}
               >
@@ -286,11 +297,15 @@ const Details = () => {
               </Text>
 
               <TextInput
-                className="text-xl"
+                className="text-xl p-3"
                 style={{
                   backgroundColor: "transparent",
                   fontFamily: "PoppinsRegular",
-                  marginHorizontal: 5,
+                  marginHorizontal: 40,
+                  borderStyle: "solid",
+                  borderWidth: 1,
+                  borderRadius: 10,
+                  borderColor: "#D3D3D3",
                 }}
                 editable={editButton}
               >
@@ -320,11 +335,15 @@ const Details = () => {
             </Text>
 
             <TextInput
-              className="text-xl"
+              className="text-xl p-3"
               style={{
                 backgroundColor: "transparent",
                 fontFamily: "PoppinsRegular",
                 marginHorizontal: 40,
+                borderStyle: "solid",
+                borderWidth: 1,
+                borderRadius: 10,
+                borderColor: "#D3D3D3",
               }}
               editable={editButton}
             >
@@ -343,11 +362,15 @@ const Details = () => {
             </Text>
 
             <TextInput
-              className="text-xl"
+              className="text-xl p-3"
               style={{
                 backgroundColor: "transparent",
                 fontFamily: "PoppinsRegular",
-                marginHorizontal: 5,
+                marginHorizontal: 40,
+                borderStyle: "solid",
+                borderWidth: 1,
+                borderRadius: 10,
+                borderColor: "#D3D3D3",
               }}
               editable={editButton}
             >
@@ -366,11 +389,15 @@ const Details = () => {
         </Text>
 
         <TextInput
-          className="text-xl"
+          className="text-xl p-3"
           style={{
             backgroundColor: "transparent",
             fontFamily: "PoppinsRegular",
             marginHorizontal: 40,
+            borderStyle: "solid",
+            borderWidth: 1,
+            borderRadius: 10,
+            borderColor: "#D3D3D3",
           }}
           editable={editButton}
         >
@@ -386,11 +413,15 @@ const Details = () => {
         </Text>
 
         <TextInput
-          className="text-xl"
+          className="text-xl p-3"
           style={{
             backgroundColor: "transparent",
             fontFamily: "PoppinsRegular",
             marginHorizontal: 40,
+            borderStyle: "solid",
+            borderWidth: 1,
+            borderRadius: 10,
+            borderColor: "#D3D3D3",
           }}
           editable={editButton}
         >
@@ -410,11 +441,15 @@ const Details = () => {
             </Text>
 
             <TextInput
-              className="text-xl"
+              className="text-xl p-3"
               style={{
                 backgroundColor: "transparent",
                 fontFamily: "PoppinsRegular",
                 marginHorizontal: 40,
+                borderStyle: "solid",
+                borderWidth: 1,
+                borderRadius: 10,
+                borderColor: "#D3D3D3",
               }}
               editable={editButton}
             >
@@ -433,11 +468,15 @@ const Details = () => {
             </Text>
 
             <TextInput
-              className="text-xl"
+              className="text-xl p-3"
               style={{
                 backgroundColor: "transparent",
                 fontFamily: "PoppinsRegular",
-                marginHorizontal: 5,
+                marginHorizontal: 40,
+                borderStyle: "solid",
+                borderWidth: 1,
+                borderRadius: 10,
+                borderColor: "#D3D3D3",
               }}
               editable={editButton}
             >
@@ -463,11 +502,15 @@ const Details = () => {
           </Text>
 
           <TextInput
-            className="text-xl"
+            className="text-xl p-3"
             style={{
               backgroundColor: "transparent",
               fontFamily: "PoppinsRegular",
               marginHorizontal: 40,
+              borderStyle: "solid",
+              borderWidth: 1,
+              borderRadius: 10,
+              borderColor: "#D3D3D3",
             }}
             editable={editButton}
           >
@@ -483,11 +526,15 @@ const Details = () => {
           </Text>
 
           <TextInput
-            className="text-xl"
+            className="text-xl p-3"
             style={{
               backgroundColor: "transparent",
               fontFamily: "PoppinsRegular",
               marginHorizontal: 40,
+              borderStyle: "solid",
+              borderWidth: 1,
+              borderRadius: 10,
+              borderColor: "#D3D3D3",
             }}
             editable={editButton}
           >
@@ -512,11 +559,15 @@ const Details = () => {
         </Text>
 
         <TextInput
-          className="text-xl"
+          className="text-xl p-3"
           style={{
             backgroundColor: "transparent",
             fontFamily: "PoppinsRegular",
             marginHorizontal: 40,
+            borderStyle: "solid",
+            borderWidth: 1,
+            borderRadius: 10,
+            borderColor: "#D3D3D3",
           }}
           editable={editButton}
         >
@@ -532,11 +583,14 @@ const Details = () => {
         </Text>
 
         <TextInput
-          className="text-xl"
+          className="text-xl p-3 "
           style={{
-            backgroundColor: "transparent",
             fontFamily: "PoppinsRegular",
             marginHorizontal: 40,
+            borderStyle: "solid",
+            borderWidth: 1,
+            borderRadius: 10,
+            borderColor: "#D3D3D3",
           }}
           editable={editButton}
         >

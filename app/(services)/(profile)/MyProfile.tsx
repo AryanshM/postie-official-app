@@ -80,7 +80,10 @@ export default function Profile() {
     <ScrollView className="h-full bg-screenBackgroundColor">
       <View className="flex-1 bg-primaryColor">
         {/* Header Section */}
-        <View className="w-full bg-primaryColor" style={[{ height: isTablet ? "15%" : "10%" }]}>
+        <View
+          className="w-full bg-primaryColor"
+          style={[{ height: isTablet ? "15%" : "10%" }]}
+        >
           <View className="mt-[3%] flex flex-row p-2 text-center mx-auto">
             <Text className="text-3xl mt-2 text-center text-screenBackgroundColor font-semibold">
               My Profile
@@ -115,7 +118,9 @@ export default function Profile() {
             >
               <Text
                 className={`text-xl ${
-                  selectedOption === "personal" ? "font-extrabold text-red-500" : "text-gray-500"
+                  selectedOption === "personal"
+                    ? "font-extrabold text-red-500"
+                    : "text-gray-500"
                 }`}
               >
                 Personal Details
@@ -131,7 +136,9 @@ export default function Profile() {
             >
               <Text
                 className={`text-xl ${
-                  selectedOption === "address" ? "font-extrabold text-red-500" : "text-gray-500"
+                  selectedOption === "address"
+                    ? "font-extrabold text-red-500"
+                    : "text-gray-500"
                 }`}
               >
                 Address Details
@@ -142,7 +149,10 @@ export default function Profile() {
           {/* Content Sections */}
           {selectedOption === "personal" && (
             <View className="mx-4 my-10">
-              <DetailField label="Full Name" value={`${data?.data?.first_name} ${data?.data?.last_name}`} />
+              <DetailField
+                label="Full Name"
+                value={`${data?.data?.first_name} ${data?.data?.last_name}`}
+              />
               <DetailField label="Contact Number" value={data?.phone_number} />
               <DetailField label="Email ID" value={data?.data?.Email} />
             </View>
@@ -150,7 +160,10 @@ export default function Profile() {
 
           {selectedOption === "address" && (
             <View className="mx-4 my-10">
-              <DetailField label="Address" value={data?.data?.address_details} />
+              <DetailField
+                label="Address"
+                value={data?.data?.address_details}
+              />
               <DetailField label="District" value={data?.data?.city_district} />
               <DetailField label="Pincode" value={data?.data?.pincode} />
               <DetailField label="State" value={data?.data?.state} />
@@ -186,10 +199,16 @@ export default function Profile() {
           <View className="flex-1 justify-center items-center bg-black bg-opacity-50">
             <View className="bg-white p-6 rounded-lg w-4/5">
               <Text className="text-lg font-semibold text-gray-900">
-                {isLogout ? "Are you sure you want to logout?" : "Are you sure you want to delete your account?"}
+                {isLogout
+                  ? "Are you sure you want to logout?"
+                  : "Are you sure you want to delete your account?"}
               </Text>
               <View className="flex-row justify-between gap-4 mt-6">
-                <ActionButton text="Cancel" backgroundColor="bg-gray-300" onPress={() => setIsModalVisible(false)} />
+                <ActionButton
+                  text="Cancel"
+                  backgroundColor="bg-gray-300"
+                  onPress={() => setIsModalVisible(false)}
+                />
                 <ActionButton
                   text={isLogout ? "Logout" : "Delete"}
                   backgroundColor={isLogout ? "bg-gray-900" : "bg-primaryColor"}
@@ -225,7 +244,10 @@ const ActionButton = ({
   backgroundColor: string;
   onPress: () => void;
 }) => (
-  <TouchableOpacity onPress={onPress} className={`flex-1 py-3 rounded-lg ${backgroundColor}`}>
+  <TouchableOpacity
+    onPress={onPress}
+    className={`flex-1 py-3 rounded-lg ${backgroundColor}`}
+  >
     <Text className="text-center text-white font-semibold">{text}</Text>
   </TouchableOpacity>
 );
@@ -241,4 +263,3 @@ const ErrorOverlay = ({ message }: { message: string }) => (
     <Text className="text-white text-lg font-semibold">{message}</Text>
   </View>
 );
-

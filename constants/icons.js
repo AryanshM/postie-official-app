@@ -7,6 +7,7 @@ import myCartonActive from "../assets/icons/myCarton-active.png";
 import myCartonInactive from "../assets/icons/myCarton-inactive.png";
 import myProfileActive from "../assets/icons/myProfileActive.png";
 import myProfileInactive from "../assets/icons/myProfileInactive.png";
+import search from "../assets/icons/search.png";
 
 const icons = {
   rightarrow,
@@ -17,6 +18,7 @@ const icons = {
   myCartonActive,
   myCartonInactive,
   myProfileActive,
-  myProfileInactive
+  myProfileInactive,
+  search,
 };
 export default icons;

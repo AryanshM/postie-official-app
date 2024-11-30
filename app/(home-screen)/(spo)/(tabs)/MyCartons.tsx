@@ -1,8 +1,8 @@
 import { View, Text } from "react-native";
 import React from "react";
-import MyCarton from "@/app/(services)/(create-carton)/MyCarton";
+import Create from "@/app/(services)/(create-carton)/Create";
 const MyCartons = () => {
-  return <MyCarton />;
+  return <Create />;
 };
 
 export default MyCartons;

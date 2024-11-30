@@ -35,6 +35,7 @@ export default function ProgreessConsigment({
         <TouchableOpacity
           onPress={() => {
             router.replace("/(home-screen)/(spo)/(tabs)/Home");
+            console.log("back to home");
           }}
         >
           <Text

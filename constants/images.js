@@ -22,6 +22,7 @@ import pickupRequest from "../assets/images/pickupRequest.png";
 import pacKage from "../assets/images/package.png";
 import complaint from "../assets/images/complaint.png";
 import printSlipImage from "../assets/images/printSlipImage.png";
+import createIllustration from "../assets/images/createIllustration.png";
 const images = {
   delivery,
   splash,
@@ -46,5 +47,6 @@ const images = {
   pacKage,
   complaint,
   printSlipImage,
+  createIllustration,
 };
 export default images;
