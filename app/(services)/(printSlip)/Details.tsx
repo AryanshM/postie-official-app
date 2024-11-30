@@ -173,6 +173,8 @@ const Details = () => {
                     borderStyle: "solid",
                     borderWidth: 1,
                     borderRadius: 10,
+                    borderColor: "#D3D3D3",
+
                   }}
                   editable={editButton}
                 >
@@ -195,7 +197,7 @@ const Details = () => {
                   style={{
                     backgroundColor: "transparent",
                     fontFamily: "PoppinsRegular",
-                    marginHorizontal: 40,
+                    
                     borderStyle: "solid",
                     borderWidth: 1,
                     borderRadius: 10,
@@ -301,7 +303,6 @@ const Details = () => {
                 style={{
                   backgroundColor: "transparent",
                   fontFamily: "PoppinsRegular",
-                  marginHorizontal: 40,
                   borderStyle: "solid",
                   borderWidth: 1,
                   borderRadius: 10,

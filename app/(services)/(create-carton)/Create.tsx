@@ -74,20 +74,29 @@ const Create = () => {
           </Text>
         </View>
 
-        <View className="w-full" style={{ height: 340, backgroundColor: "red"}}>
+        <View className="w-full" style={{ height: 340}}>
           <Image
-            style={{flex:1, resizeMode: "contain", height:340}}
+            style={{flex:1, resizeMode: "contain", width:"auto", margin:30}}
             source={images.createIllustration}
           >
          </Image>
+          
         </View>
 
         <View>
-          <Text>Hello</Text>
+          <Text className="text-2xl" style={{fontFamily: "PoppinsRegular"}}>Today’s all container at one place</Text>
         </View>
       </View>
-
-
+    
+      <View style={{
+            position: "absolute", backgroundColor:"#CD3431", top:325, right:40, padding:20, borderRadius: 20
+          }} className="flex align-center justify-center">
+            <TouchableOpacity>
+            <Text className="text-xl text-white" style={{fontFamily:"PoppinsBold"}}>
+              + New Carton
+            </Text>
+         </TouchableOpacity>
+          </View>
     </View>
   );
 };
