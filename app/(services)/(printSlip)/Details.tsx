@@ -123,12 +123,13 @@ const Details = () => {
               {/* generate qr details */}
               <View
                 style={{
-                  borderStyle: "dashed",
+                  borderStyle: "solid",
                   borderColor: "black",
-                  borderWidth: 2,
+                  borderWidth: 0.5,
                   marginTop: 40,
                   width: 225,
                   height: 225,
+                  backgroundColor:"white"
                 }}
                 className="items-center justify-center"
               >
@@ -144,7 +145,8 @@ const Details = () => {
             </TouchableOpacity>
           </View>
 
-          {/* details */}
+          {/*Sender details */}
+          <View className="bg-white" style={{marginHorizontal:20, marginVertical: 40, borderRadius:20, paddingVertical:20}}>
           <View className="w-full">
             <Text
               style={{ fontFamily: "PoppinsRegular", marginHorizontal: 35 }}
@@ -153,7 +155,7 @@ const Details = () => {
               Sender Details
             </Text>
 
-            <View className="flex-row w-full">
+            <View className="flex-row w-full ">
               <View>
                 {/* First Name */}
 
@@ -317,6 +319,8 @@ const Details = () => {
           </View>
         </View>
 
+        </View>
+        <View className="bg-white" style={{marginHorizontal:20, marginBottom: 40, borderRadius:20, paddingVertical:20}}>
         <Text
           style={{ fontFamily: "PoppinsRegular", marginHorizontal: 35 }}
           className="text-2xl mt-4 "
@@ -367,7 +371,6 @@ const Details = () => {
               style={{
                 backgroundColor: "transparent",
                 fontFamily: "PoppinsRegular",
-                marginHorizontal: 40,
                 borderStyle: "solid",
                 borderWidth: 1,
                 borderRadius: 10,
@@ -473,7 +476,6 @@ const Details = () => {
               style={{
                 backgroundColor: "transparent",
                 fontFamily: "PoppinsRegular",
-                marginHorizontal: 40,
                 borderStyle: "solid",
                 borderWidth: 1,
                 borderRadius: 10,
@@ -487,6 +489,11 @@ const Details = () => {
           </View>
         </View>
         <View>
+        
+        
+        <View className="bg-white" style={{marginHorizontal:20, marginBottom: 40, borderRadius:20, paddingVertical:20}}>
+        
+        </View>
           {/* contact details */}
 
           <Text
@@ -543,9 +550,11 @@ const Details = () => {
             {`${response.receiver_details.phone_number}`}
           </TextInput>
         </View>
+        </View>
         {/*  */}
         {/* Package details */}
-
+        <View className="bg-white" style={{marginHorizontal:20, marginBottom: 40, borderRadius:20, paddingVertical:20}}>
+        
         <Text
           style={{ fontFamily: "PoppinsRegular", marginHorizontal: 35 }}
           className="text-2xl mt-4 "
@@ -600,9 +609,10 @@ const Details = () => {
         </TextInput>
         <View
           style={{
-            height: 100,
+            height: 40,
           }}
         ></View>
+        </View>
       </ScrollView>
 
       {/* EDIT BUTTON */}
