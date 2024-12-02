@@ -2,8 +2,7 @@
 module.exports = {
   // NOTE: Update this to include the paths to all of your component files.
   content: [
-    "./app/(home-screen)/**/*.{js,jsx,ts,tsx}",
-    "./app/(services)/**/*.{js,jsx,ts,tsx}",
+   "./app/**/*.{js,jsx,ts,tsx}",
     "./components/**/*.{js,jsx,ts,tsx}",
     "./screens/**/*.{js,jsx,ts,tsx}",
     "./styles/**/*.{js,jsx,ts,tsx}",
@@ -19,6 +18,10 @@ module.exports = {
         shadowColor: "#fcf8f6",
         screenBackgroundColor: "#F5F5F5",
         headingColor: "#333",
+      },
+      fontFamily: {
+        roboto: ['Roboto_400Regular', 'sans-serif'],
+        poppins: ['Poppins_400Regular', 'sans-serif'],
       },
     },
   },

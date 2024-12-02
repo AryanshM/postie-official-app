@@ -1,26 +1,109 @@
-import { View, Text, Image, TextInput } from "react-native";
+import { View, Text, Image, TextInput, ImageBackground } from "react-native";
 import React, { useEffect } from "react";
 import { useRouter } from "expo-router";
-
+import {jwtDecode} from "jwt-decode";
+import * as SecureStore from "expo-secure-store"
+import images from "@/constants/images";
+import axios from "axios";
 const Index = () => {
   const router = useRouter();
+  const [loading , setLoading] = React.useState(false);
+
+  interface DecodedToken {
+    exp: number;
+  }
+  //Is Token expired ->
+  const isTokenExpired = (token:string):  boolean =>{
+    try {
+      const decoded = jwtDecode<DecodedToken>(token);
+      const now = Math.floor(Date.now() / 1000);
+      if (decoded.exp < now) {
+        return true;
+      }
+      else return false;
+      
+    } catch (error) {
+      console.log(error)
+      return true 
+    }
+  }
+
+  const checkAccessToken = async () => {
+    const accessTok = await SecureStore.getItemAsync("accessToken");
+
+    if (accessTok && isTokenExpired(accessTok)) {
+      console.log("Expired");
+    } else {
+      console.log("Not expired");
+    }
+  };
 
   useEffect(() => {
-    // Add a small delay to allow the root layout to mount
-    const timeout = setTimeout(() => {
-      // Perform navigation after a slight delay
-      // router.push("/(home-screen)/(spo)/(tabs)/Home");
-      router.push("/(services)/(create-carton)/Create");
-    }, 200); // Adjust delay time as needed (e.g., 100ms)
+    checkAccessToken();
+  }, []);
 
-    return () => clearTimeout(timeout); // Cleanup the timeout if the component is unmounted
-  }, [router]);
+  const refreshAccessToken = async ()=>{
+    const refreshToken = await SecureStore.getItemAsync("refreshToken")
+    if(refreshToken){
+      try {
+        const response = await axios.post("https://post.rootski.live/employee/access_byrefresh/",{
+          refresh : refreshToken
+        }) 
+        const newAcessToken = response.data.access;
+        console.log("AcessToken at index is ->" , newAcessToken)
+        await SecureStore.setItemAsync("accessToken",newAcessToken)
+        return true;
+      } catch (error) {
+        console.log("Token refresh failed" , error)
+        return false;
+      }
+    }
+  }
 
-  return (
-    <View>
-      <Text>Redirecting...</Text>
-    </View>
-  );
+  
+  const checkTokens = async () => {
+    setLoading(true);
+    const refreshToken = await SecureStore.getItemAsync("refreshToken");
+    const accessToken = await SecureStore.getItemAsync("accessToken");
+    const type = await SecureStore.getItemAsync("type");
+    if (accessToken && !isTokenExpired(accessToken) && type === "spo") {
+      router.replace("/(home-screen)/(spo)/(tabs)/Home"); 
+    } else if (refreshToken) {
+      const refreshed = await refreshAccessToken();
+      if (refreshed) {
+        router.replace("/(home-screen)/(spo)/(tabs)/Home"); 
+      }
+       
+    } 
+    else {
+      router.replace("/(auth)/Login"); 
+    }
+   setLoading(false);
+  };
+
+  useEffect(() => {
+    checkTokens();
+  }, []);
+
+  if (loading) {
+    return (
+      <View className="flex-1 bg-[#F5F5F5] justify-center items-center">
+        <ImageBackground
+          source={images.splash}
+          resizeMode="contain"
+          className="w-full h-full"
+        />
+      </View>
+    );
+  }
+
+  return null;
 };
+
+  
+
+   
+
+
 
 export default Index;
