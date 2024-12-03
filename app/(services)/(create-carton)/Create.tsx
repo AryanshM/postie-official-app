@@ -1,22 +1,42 @@
-import { View, Text, Image, TextInput, TouchableOpacity } from "react-native";
-import React from "react";
+import { View, Text, Image, TextInput, TouchableOpacity, Alert } from "react-native";
+import React, { useState } from "react";
 import { useFonts } from "expo-font";
 import { useRouter } from "expo-router";
 import { icons, images } from "@/constants";
 import { Ionicons } from "@expo/vector-icons";
+import api from "@/hooks/api/retrievToken";
 
 const Create = () => {
-  const [fontsLoaded] = useFonts({
-    RobotoBold: require("../../../assets/fonts/Roboto-Bold.ttf"),
-    RobotoRegular: require("../../../assets/fonts/Roboto-Regular.ttf"),
-    PoppinsRegular: require("../../../assets/fonts/Poppins-Regular.ttf"),
-    PoppinsBold: require("../../../assets/fonts/Poppins-Bold.ttf"),
-  });
-
+  const [loading , setLoading] = useState(false);
+  
+  
   const router = useRouter();
+  const handleCreateCartonScreen = async() => {
+    setLoading(true)
+    try {
+      const response = await api.post("/employee/create_container/")
+      if(response.status === 200){
+        console.log(response?.data?.container_id)
+        router.push({
+          pathname:"/(services)/(create-carton)/Scan",
+          params:{
+            "CartonId" : JSON.stringify(response?.data?.container_id)
+          }
+        })
+      }
+      
+    } catch (error) {
+      Alert.alert("Error","Error in creating Carton")
+      console.log("Error while creating Carton",error)
+      
+    }finally{
+      setLoading(false)
+    }
+    
+  }
+  
 
-  if (!fontsLoaded) return null;
-
+  
   return (
     <View className="flex-1 bg-[#F8FAFC] px-4">
       {/* Header */}
@@ -29,7 +49,7 @@ const Create = () => {
         </TouchableOpacity>
         <Text
           className="text-xl font-semibold ml-4"
-          style={{ fontFamily: "PoppinsBold", color: "#333" }}
+         
         >
           Create Cartons
         </Text>
@@ -52,7 +72,7 @@ const Create = () => {
           className="ml-3 flex-1  text-base"
           placeholder="Search cartons by ID"
           placeholderTextColor="#999"
-          style={{ fontFamily: "PoppinsRegular" }}
+          
         />
       </View>
 
@@ -60,7 +80,7 @@ const Create = () => {
       <View className="items-center mb-8">
         <Text
           className="text-lg text-center mb-1"
-          style={{ fontFamily: "PoppinsRegular", color: "#333" }}
+         
         >
           Easily create new cartons
         </Text>
@@ -90,7 +110,7 @@ const Create = () => {
       >
         <Text
           className="text-base text-center mb-1"
-          style={{ fontFamily: "PoppinsBold", color: "#333" }}
+          
         >
           Manage your cartons efficiently
         </Text>
@@ -104,7 +124,7 @@ const Create = () => {
 
       {/* New Carton Button */}
       <TouchableOpacity
-        onPress={() => console.log("Create New Carton")}
+        onPress={handleCreateCartonScreen}
         className="absolute bottom-10 left-6 right-6 bg-[#CD3431] py-4 rounded-lg"
         style={{
           shadowColor: "#CD3431",
@@ -115,9 +135,10 @@ const Create = () => {
       >
         <Text
           className="text-white text-center text-lg"
-          style={{ fontFamily: "PoppinsBold" }}
+          
         >
-          + Create New Carton
+          {loading? "Creating Cartoon ...." :"+ Create New Carton"}
+          
         </Text>
       </TouchableOpacity>
     </View>

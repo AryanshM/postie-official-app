@@ -1,242 +1,255 @@
-import React, { useState, useEffect } from "react";
-import { View, Text, Button, StyleSheet, ScrollView } from "react-native";
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  ScrollView,
+  Alert,
+  TouchableOpacity,
+  ActivityIndicator,
+} from "react-native";
 import {
   BarcodeScanningResult,
-  Camera,
   CameraView,
   useCameraPermissions,
 } from "expo-camera";
-import { TouchableOpacity } from "react-native";
-import { Alert } from "react-native";
 import { useRouter } from "expo-router";
-import { useFonts } from "expo-font";
+import api from "@/hooks/api/retrievToken";
+import { useLocalSearchParams } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 export default function Scan() {
   const router = useRouter();
   const [permission, requestPermission] = useCameraPermissions();
   const [scanningEnabled, setScanningEnabled] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [qrResult, setqrResult] = useState("");
   const [qrResultScanned, setqrResultScanned] = useState(false);
-  const [qrResponses, setQrResponses] = useState<string[]>([]);
+  interface Consignment {
+    consignment_id: string;
+    type: string;
+    service: string;
+  }
 
+  const [consignmentDetails, setConsignmentDetails] = useState<Consignment[]>(
+    []
+  );
+  const [cartonIds, setCartonId] = useState<string[]>([]);
+  const data = useLocalSearchParams();
+  const cartonId = JSON.parse(data?.CartonId as string);
+  const [loadingNext , setNextLoading] = useState(false)
 
-  const [fontsLoaded] = useFonts({
-    RobotoBold: require("../../../assets/fonts/Roboto-Bold.ttf"), // Update the paths as needed
-    RobotoRegular: require("../../../assets/fonts/Roboto-Regular.ttf"),
-    PoppinsRegular: require("../../../assets/fonts/Poppins-Regular.ttf"),
-    PoppinsBold: require("../../../assets/fonts/Poppins-Bold.ttf"),
-  });
-  // add qr to the list whenever a new qr is added
-  async function onBarcodeScanned({ data }: BarcodeScanningResult) {
+  const onBarcodeScanned = async ({ data }: BarcodeScanningResult) => {
     if (!scanningEnabled) return;
+    setScanningEnabled(false);
+    setqrResultScanned(false);
+    setIsLoading(true);
   
-    setScanningEnabled(false); // Disable scanning to prevent multiple scans
+    if (cartonIds.includes(data)) {
+      Alert.alert("Duplicate", "This QR code has already been scanned.", [
+        { text: "Scan Another", onPress: () => setScanningEnabled(true) },
+      ]);
+      setIsLoading(false);
+      return;
+    }
+  
+    setCartonId([...cartonIds, data]);
+    console.log("ConId", data);
+    console.log("Container ", cartonId);
+  
     try {
-      console.log(data);
-  
-      // Check if the QR code already exists before updating the state
-      setQrResponses((prev) => {
-        if (!prev.includes(data)) {
-
-          return [...prev, data];
-        }
-        return prev; // No updates for duplicates
+      const response = await api.post("/employee/relate_consignment_container/", {
+        consignment_id: Number(data),
+        container_id: Number(cartonId),
       });
   
-      // Check for duplicates after the state update
-      setqrResultScanned(true);
-      setqrResult(data);
+      if (response.status === 200) {
+        const res = await api.post("/employee/get_container_details/", {
+          container_id: Number(cartonId),
+        });
   
-      if (qrResponses.includes(data)) {
-        Alert.alert("Duplicate", "This QR code has already been scanned.", [
-          { text: "OK", onPress: () => setScanningEnabled(true) },
-        ]);
+        if (res.status === 200) {
+          setConsignmentDetails(res.data.consignments || []);
+          setqrResultScanned(true);
+          setqrResult(data);
+        } else {
+          Alert.alert("Error", "Failed to fetch consignment data.");
+        }
       } else {
-        
-        setTimeout(() => {
-          setScanningEnabled(true);
-        }, 2000);// Re-enable scanning after a successful scan
+        Alert.alert("Error", "Failed to associate consignment with the container.");
       }
-    } catch (error) {
-      Alert.alert("Error", "Failed to validate ticket. Please try again.", [
-        { text: "OK", onPress: () => setScanningEnabled(true) },
-      ]);
+    } catch (error: any) {
+      console.log("Error in uploading consignment details:", error);
+        console.error("Error Response:", error.response);
+        Alert.alert("Error", `Request failed with status: ${error.response.status} - ${error.response.data.message || error.response.data}`);
+      
+    } finally {
+      
+      setIsLoading(false);
+      setTimeout(()=>{
+        setScanningEnabled(true);
+      },2000)
     }
-  }
+  };
   
+
+  const handleDelete = (consignmentID: number) =>{
+    console.log(consignmentID)
+  }
+
+  const handleNext = async()=>{
+    setNextLoading(true)
+      try {
+        const res = await api.post("/employee/generate_container_qr/",{
+          "container_id":Number(cartonId)
+        })
+        console.log(res?.data?.urls?.qr_code_url)
+        if(res.status===200){
+          router.replace({
+            pathname:"/(services)/(create-carton)/Next",
+            params:{
+              container_id : JSON.stringify(cartonId),
+              url : JSON.stringify(res?.data?.urls?.qr_code_url)
+            }
+          })
+        }
+      } catch (error :any) {
+        Alert.alert("Error","Error in Generating QR code",[{
+           text: "OK", onPress: () => setNextLoading(false) 
+        }])
+        console.log("Error in generating consignment QR code", error.response);
+      }finally{
+        setNextLoading(false)
+      }
+  }
   if (!permission) {
     return (
-      <View className="flex-row items-center">
+      <View className="flex-1 items-center justify-center bg-gray-100 p-6">
+        <Text className="text-3xl font-bold text-red-600 mb-4">Cartons</Text>
+        <Text className="text-gray-600 text-center mb-6">
+          Camera access is required to scan QR codes.
+        </Text>
         <TouchableOpacity
-          className="mb-6"
-          onPress={() => {
-            router.replace("/(home-screen)/(spo)/(tabs)/Home");
-            console.log("back to home");
-          }}
+          className="bg-primaryColor px-6 py-3 rounded-md"
+          onPress={requestPermission}
         >
-          <Text
-            style={{
-              fontSize: 50,
-              color: "#CD3431",
-            }}
-          >
-            ←
+          <Text className="text-white font-bold text-lg">
+            Allow Camera Access
           </Text>
         </TouchableOpacity>
-        <Text className="text-xl w-full" style={{ fontFamily: "PoppinsBold" }}>
-          Cartons
-        </Text>
       </View>
     );
   }
 
   if (!permission.granted) {
     return (
-      <View>
-        <View className="flex-row items-center">
-          <TouchableOpacity
-            className="mb-6"
-            onPress={() => {
-              router.replace("/(home-screen)/(spo)/(tabs)/Home");
-              console.log("back to home");
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 50,
-                color: "#CD3431",
-              }}
-            >
-              ←
-            </Text>
-          </TouchableOpacity>
-          <Text
-            className="text-xl w-full"
-            style={{ fontFamily: "PoppinsBold" }}
-          >
-            Cartons
-          </Text>
-        </View>
-        <View>
-          <Text>Camera Access is required to scan tickets</Text>
-          <TouchableOpacity onPress={requestPermission}>
-            Allow Camera Access
-          </TouchableOpacity>
-        </View>
+      <View className="flex-1 items-center justify-center bg-gray-100 p-6">
+        <Text className="text-3xl font-bold text-red-600 mb-4">Cartons</Text>
+        <Text className="text-gray-600 text-center mb-6">
+          Please grant camera access to continue scanning.
+        </Text>
+        <TouchableOpacity
+          className="bg-red-600 px-6 py-3 rounded-md"
+          onPress={requestPermission}
+        >
+          <Text className="text-white font-bold text-lg">Grant Access</Text>
+        </TouchableOpacity>
       </View>
     );
   }
 
   return (
-    <ScrollView contentContainerStyle={{alignItems:"center"}}>
-      <View className="flex-row items-center" style={{ marginLeft: 30 }}>
+    <View className="flex-1 bg-[#F8FAFC] px-4">
+      {/* Header */}
+      <View className="flex-row items-center mt-6">
         <TouchableOpacity
-          className="mb-6"
-          onPress={() => {
-            router.replace("/(home-screen)/(spo)/(tabs)/Home");
-            console.log("back to home");
-          }}
+          onPress={() => router.replace("/(services)/(create-carton)/Create")}
+          className="p-2 bg-[#ECECEC] rounded-full"
         >
-          <Text
-            style={{
-              fontSize: 50,
-              color: "#CD3431",
+          <Ionicons name="arrow-back-outline" size={26} color="#333" />
+        </TouchableOpacity>
+        <Text className="text-xl font-semibold ml-4">Consiginment Scan</Text>
+        {/* Next Button */}
+        <View style={{ position: "absolute", right: 20 }} className="shadow-lg">
+          <TouchableOpacity
+            onPress={() => {
+              handleNext();
             }}
           >
-            ←
-          </Text>
-        </TouchableOpacity>
-        <Text className="text-xl w-full" style={{ fontFamily: "PoppinsBold" }}>
-          Cartons
-        </Text>
+            <View className="">
+              <Text className="text-primaryColor font-semiBold text-xl">
+                {loadingNext?"Loading..":"Next"}
+              </Text>
+            </View>
+          </TouchableOpacity>
+        </View>
       </View>
 
-      <Text
-        className="text-xl w-full text-center"
-        style={{ fontFamily: "PoppinsBold", marginBottom: 30 }}
+      <ScrollView
+        contentContainerStyle={{ alignItems: "center" }}
+        className="bg-gray-50 flex-1 px-4 py-6"
       >
-        Scan QR Code
-      </Text>
-
-      <CameraView
-        style={{ height: 300, width: 300, borderRadius: 40 }}
-        facing="back"
-        onBarcodeScanned={onBarcodeScanned}
-        barcodeScannerSettings={{ barcodeTypes: ["qr"] }}
-      ></CameraView>
-
-      <View>
-        {qrResultScanned ? (
-          <Text
-            className="text-xl text-center"
-            style={{
-              fontFamily: "PoppinsBold",
-              marginHorizontal: 30,
-              marginVertical: 30,
-              color: "#15803d",
-            }}
-          >
-            QR RESULT : {qrResult}
-          </Text>
+        {/* Camera */}
+        <Text className="text-xl font-bold text-gray-800 mb-4">
+          Scan QR Code
+        </Text>
+        <CameraView
+          style={{
+            height: 300,
+            width: "90%",
+            borderRadius: 15,
+            overflow: "hidden",
+          }}
+          onBarcodeScanned={onBarcodeScanned}
+          barcodeScannerSettings={{ barcodeTypes: ["qr"] }}
+        />
+        {isLoading ? (
+          <ActivityIndicator size="large" color="#007BFF" className="mt-4" />
         ) : (
           <Text
-            className="text-xl text-center"
-            style={{
-              fontFamily: "PoppinsBold",
-              marginHorizontal: 30,
-              marginVertical: 30,
-              color: "#dc2626",
-            }}
+            className={`text-lg font-bold mt-4 ${
+              qrResultScanned ? "text-green-600" : "text-gray-600"
+            }`}
           >
-            {" "}
-            PLACE QR INFRONT OF CAMERA TO SCAN{" "}
+            {qrResultScanned
+              ? `Scanned QR: ${qrResult}`
+              : "Place QR in front of the camera to scan."}
           </Text>
         )}
-      </View>
 
-      <ScrollView>
-        
-          <Text>Scanned QR List:</Text>
-          {qrResponses.length > 0 ? (
-            qrResponses.slice().reverse().map((qr, index) => (
-              <View className="" style={{borderWidth:1 , borderColor:"black", margin:2, padding:20, backgroundColor:"white", marginHorizontal:20, borderRadius:20}} >
-                <Text style={{fontFamily: "PoppinsRegular"}} key={index}>{index+1} : {qr}</Text> 
-              </View>
-            ))
-          ) : (
-            <Text>No QR codes scanned yet.</Text>
-          )}
-        <View style={{
-          height:30}
-        }></View>
+        {/* Scanned Consignment Details */}
+        <View className="mt-6 w-full">
+          <Text className="text-xl font-bold text-gray-800 mb-4 text-center">
+            Consignment Details
+          </Text>
+          {consignmentDetails?.length > 0 ? (
+  consignmentDetails.map((consignment, index) => (
+    <View
+  key={index}
+  className="bg-white flex flex-row justify-between items-center rounded-lg p-4 mb-3 shadow-md"
+>
+  <View className="flex-1">
+    <Text className="text-gray-950 font-bold">
+      Consignment ID: {consignment.consignment_id}
+    </Text>
+    <Text className="text-gray-500">Type: {consignment.type}</Text>
+    <Text className="text-gray-500">Service: {consignment.service}</Text>
+  </View>
+  <TouchableOpacity
+    className="bg-primaryColor px-5 py-3 rounded-md"
+    onPress={() => {
+      handleDelete(Number(consignment.consignment_id));
+    }}
+  >
+    <Text className="text-white font-semibold text-base">Delete</Text>
+  </TouchableOpacity>
+</View>
+
+  ))
+) : (
+  <Text className="text-gray-500">No consignments scanned yet.</Text>
+)}
+
+        </View>
       </ScrollView>
-      <View
-        style={{
-          position: "absolute",
-          right: 20,
-          bottom: 20,
-        }}
-      >
-        <TouchableOpacity onPress={() => {
-          router.replace("/(services)/(create-carton)/Next")
-        }}>
-          <View
-            style={{
-              width: 120,
-              height: 50,
-              borderRadius: 15,
-            }}
-            className="bg-[#CD3431] items-center justify-center"
-          >
-            <Text
-              style={{ color: "white", fontFamily: "PoppinsBold" }}
-              className="text-xl text-center"
-            >
-              Next
-            </Text>
-          </View>
-        </TouchableOpacity>
-      </View>
-    </ScrollView>
-    
+    </View>
   );
 }

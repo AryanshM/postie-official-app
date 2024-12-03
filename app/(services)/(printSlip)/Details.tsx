@@ -62,7 +62,7 @@ const Details = () => {
     }
   })();
 
-  console.log("Details", order, senderDetail, receiverDetail, qrLink);
+  
 
   useEffect(() => {
     if (qrLink === null) {
@@ -77,7 +77,7 @@ const Details = () => {
   const handleGenerateQR = async () => {
     setLoadingQR(true);
     try {
-      console.log("Consignment ID:", order?.consignment_id);
+      
       const response = await api.post("/employee/generate_qr/", {
         "consignment_id": order?.consignment_id,
       });
