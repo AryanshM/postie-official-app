@@ -35,7 +35,7 @@ api.interceptors.response.use(
           console.error("Token refresh failed:", refreshError);
           await SecureStore.deleteItemAsync("accessToken");
           await SecureStore.deleteItemAsync("refreshToken");
-          useNavigateToLogin(); 
+          useNavigateToLogin();
         }
       } else {
         console.error("Refresh token missing");

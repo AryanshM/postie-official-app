@@ -10,6 +10,8 @@ import { TouchableOpacity } from "react-native";
 import { Alert } from "react-native";
 import { useRouter } from "expo-router";
 import { useFonts } from "expo-font";
+import CartonCard from "@/components/CartonCard";
+
 export default function Scan() {
   const router = useRouter();
   const [permission, requestPermission] = useCameraPermissions();
@@ -17,7 +19,6 @@ export default function Scan() {
   const [qrResult, setqrResult] = useState("");
   const [qrResultScanned, setqrResultScanned] = useState(false);
   const [qrResponses, setQrResponses] = useState<string[]>([]);
-
 
   const [fontsLoaded] = useFonts({
     RobotoBold: require("../../../assets/fonts/Roboto-Bold.ttf"), // Update the paths as needed
@@ -28,33 +29,31 @@ export default function Scan() {
   // add qr to the list whenever a new qr is added
   async function onBarcodeScanned({ data }: BarcodeScanningResult) {
     if (!scanningEnabled) return;
-  
+
     setScanningEnabled(false); // Disable scanning to prevent multiple scans
     try {
       console.log(data);
-  
+
       // Check if the QR code already exists before updating the state
       setQrResponses((prev) => {
         if (!prev.includes(data)) {
-
           return [...prev, data];
         }
         return prev; // No updates for duplicates
       });
-  
+
       // Check for duplicates after the state update
       setqrResultScanned(true);
       setqrResult(data);
-  
+
       if (qrResponses.includes(data)) {
         Alert.alert("Duplicate", "This QR code has already been scanned.", [
           { text: "OK", onPress: () => setScanningEnabled(true) },
         ]);
       } else {
-        
         setTimeout(() => {
           setScanningEnabled(true);
-        }, 2000);// Re-enable scanning after a successful scan
+        }, 2000); // Re-enable scanning after a successful scan
       }
     } catch (error) {
       Alert.alert("Error", "Failed to validate ticket. Please try again.", [
@@ -62,7 +61,7 @@ export default function Scan() {
       ]);
     }
   }
-  
+
   if (!permission) {
     return (
       <View className="flex-row items-center">
@@ -127,7 +126,7 @@ export default function Scan() {
   }
 
   return (
-    <ScrollView contentContainerStyle={{alignItems:"center"}}>
+    <ScrollView contentContainerStyle={{ alignItems: "center" }}>
       <View className="flex-row items-center" style={{ marginLeft: 30 }}>
         <TouchableOpacity
           className="mb-6"
@@ -194,20 +193,37 @@ export default function Scan() {
       </View>
 
       <ScrollView>
-        
-          <Text>Scanned QR List:</Text>
-          {qrResponses.length > 0 ? (
-            qrResponses.slice().reverse().map((qr, index) => (
-              <View className="" style={{borderWidth:1 , borderColor:"black", margin:2, padding:20, backgroundColor:"white", marginHorizontal:20, borderRadius:20}} >
-                <Text style={{fontFamily: "PoppinsRegular"}} key={index}>{index+1} : {qr}</Text> 
+        <Text>Scanned QR List:</Text>
+        {qrResponses.length > 0 ? (
+          qrResponses
+            .slice()
+            .reverse()
+            .map((qr, index) => (
+              <View
+                className=""
+                style={{
+                  borderWidth: 1,
+                  borderColor: "black",
+                  margin: 2,
+                  padding: 20,
+                  backgroundColor: "white",
+                  marginHorizontal: 20,
+                  borderRadius: 20,
+                }}
+              >
+                <Text style={{ fontFamily: "PoppinsRegular" }} key={index}>
+                  {index + 1} : {qr}
+                </Text>
               </View>
             ))
-          ) : (
-            <Text>No QR codes scanned yet.</Text>
-          )}
-        <View style={{
-          height:30}
-        }></View>
+        ) : (
+          <Text>No QR codes scanned yet.</Text>
+        )}
+        <View
+          style={{
+            height: 30,
+          }}
+        ></View>
       </ScrollView>
       <View
         style={{
@@ -216,9 +232,11 @@ export default function Scan() {
           bottom: 20,
         }}
       >
-        <TouchableOpacity onPress={() => {
-          router.replace("/(services)/(create-carton)/Next")
-        }}>
+        <TouchableOpacity
+          onPress={() => {
+            router.replace("/(services)/(create-carton)/Next");
+          }}
+        >
           <View
             style={{
               width: 120,
@@ -237,6 +255,5 @@ export default function Scan() {
         </TouchableOpacity>
       </View>
     </ScrollView>
-    
   );
 }

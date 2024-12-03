@@ -155,18 +155,21 @@ export default function Profile() {
                 value={`${data?.first_name} ${data?.last_name}`}
               />
               <DetailField label="Employee Id" value={data?.Employee_id} />
-              <DetailField label="Employe Of" value={data?.type?.toUpperCase()} />
+              <DetailField
+                label="Employe Of"
+                value={data?.type?.toUpperCase()}
+              />
             </View>
           )}
 
           {selectedOption === "address" && (
             <View className="mx-4 my-10">
-              <DetailField
-                label="Address"
-                value={data?.address}
-              />
+              <DetailField label="Address" value={data?.address} />
               <DetailField label="District" value={data?.city_district} />
-              <DetailField label="Pincode" value={String(Number(data?.pincode))} />
+              <DetailField
+                label="Pincode"
+                value={String(Number(data?.pincode))}
+              />
               <DetailField label="State" value={data?.state} />
               <DetailField label="Country" value="India" />
             </View>

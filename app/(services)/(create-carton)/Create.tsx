@@ -47,7 +47,12 @@ const Create = () => {
           elevation: 4,
         }}
       >
-        <Ionicons name="search-outline" size={22} className="mb-1" color="#999" />
+        <Ionicons
+          name="search-outline"
+          size={22}
+          className="mb-1"
+          color="#999"
+        />
         <TextInput
           className="ml-3 flex-1  text-base"
           placeholder="Search cartons by ID"

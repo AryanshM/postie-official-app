@@ -26,7 +26,7 @@ export default function RootLayout() {
       <SafeAreaView
         style={{
           flex: 1,
-          backgroundColor: colorScheme === "dark" ? "black" : "white", 
+          backgroundColor: colorScheme === "dark" ? "black" : "white",
         }}
       >
         <Stack screenOptions={{ headerShown: false }}>

@@ -19,10 +19,10 @@ export default function AddressDetails() {
   const isTablet = width > 600; // Check if the device is a tablet
   const [loading, setLoading] = useState(false);
 
-  
-
-  const senderDetails = useSelector((state:any)=>state?.consignment?.senderDetails)
-  console.log(senderDetails)
+  const senderDetails = useSelector(
+    (state: any) => state?.consignment?.senderDetails,
+  );
+  console.log(senderDetails);
 
   const [addressDetails, setAddressDetails] = useState({
     phone_number: senderDetails?.phone_number || "",
@@ -38,7 +38,7 @@ export default function AddressDetails() {
 
   const dispatch = useDispatch();
   const router = useRouter();
-  
+
   const moveToBack = () => {
     router.push("/(services)/(book-consigmnet)/ArticleDetails");
   };
@@ -61,7 +61,6 @@ export default function AddressDetails() {
     dispatch(setsenderDetails(addressDetails));
     router.push("/(services)/(book-consigmnet)/ReceiverDetails");
   };
-
 
   const handlePincodeChange = async (text: string) => {
     setAddressDetails((prev) => ({ ...prev, pincode: text }));
@@ -215,7 +214,6 @@ export default function AddressDetails() {
             <ActivityIndicator size="large" color="#333" />
           </View>
         )}
-        
 
         {/* Action Buttons */}
         <MovingButton moveToBack={moveToBack} moveToNext={moveToNext} />

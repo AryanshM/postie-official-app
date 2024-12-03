@@ -13,19 +13,21 @@ import InputField from "@/components/InputField";
 import { useRouter } from "expo-router";
 import { useDispatch, useSelector } from "react-redux";
 import MovingButton from "@/components/MovingButton";
-import { setfareDetails, setreceiverDetails } from "@/redux/slices/consignmentSlice";
+import {
+  setfareDetails,
+  setreceiverDetails,
+} from "@/redux/slices/consignmentSlice";
 import axios from "axios";
 
 export default function ReceiverDetails() {
-  
   const { width } = Dimensions.get("window");
   const isTablet = width > 600; // Check if the device is a tablet
   const [loading, setLoading] = useState(false);
   const { data } = useSelector((state: any) => state.userData);
 
-  const receiverDeteails  = useSelector((state: any) => state?.consignment?.receiverDetails);
-  
-
+  const receiverDeteails = useSelector(
+    (state: any) => state?.consignment?.receiverDetails,
+  );
 
   const [receiverAddressDetails, setReceiverAddressDetails] = useState({
     phone_number: receiverDeteails?.phone_number || "",
@@ -39,43 +41,48 @@ export default function ReceiverDetails() {
     address_details: receiverDeteails?.address_details || "",
   });
 
-  console.log(receiverAddressDetails)
+  console.log(receiverAddressDetails);
 
+  const router = useRouter();
+  const dispatch = useDispatch();
 
-const router = useRouter();
-const dispatch = useDispatch();
+  const senderDetails = useSelector(
+    (state: any) => state?.consignment?.senderDetails,
+  );
+  const receiverDetails = useSelector(
+    (state: any) => state?.consignment?.receiverDetails,
+  );
+  const articleDetails = useSelector(
+    (state: any) => state?.consignment?.articleDetails,
+  );
 
-
-const senderDetails = useSelector(
-  (state: any) => state?.consignment?.senderDetails
-);
-const receiverDetails = useSelector(
-  (state: any) => state?.consignment?.receiverDetails
-);
-const articleDetails = useSelector(
-  (state: any) => state?.consignment?.articleDetails
-);
-
-useEffect(() => {
-  dispatch(setreceiverDetails(receiverAddressDetails));
-}, [receiverAddressDetails, dispatch]);
-
+  useEffect(() => {
+    dispatch(setreceiverDetails(receiverAddressDetails));
+  }, [receiverAddressDetails, dispatch]);
 
   const moveToNext = async () => {
-    if(!receiverAddressDetails.first_name || !receiverAddressDetails.last_name || !receiverAddressDetails.phone_number|| !receiverAddressDetails.address_details|| !receiverAddressDetails.city_district|| !receiverAddressDetails.country|| !receiverAddressDetails.email|| !receiverAddressDetails.pincode|| !receiverAddressDetails.state){
-      Alert.alert("Error", "Please fill out all required fields.")
-      return 
+    if (
+      !receiverAddressDetails.first_name ||
+      !receiverAddressDetails.last_name ||
+      !receiverAddressDetails.phone_number ||
+      !receiverAddressDetails.address_details ||
+      !receiverAddressDetails.city_district ||
+      !receiverAddressDetails.country ||
+      !receiverAddressDetails.email ||
+      !receiverAddressDetails.pincode ||
+      !receiverAddressDetails.state
+    ) {
+      Alert.alert("Error", "Please fill out all required fields.");
+      return;
     }
-    setLoading(true)
+    setLoading(true);
     if (!senderDetails || !receiverDetails || !articleDetails) {
       Alert.alert("Error", "Please fill out all required details.");
-      setLoading(false)
+      setLoading(false);
       return;
     }
 
-    
     try {
-
       console.log("Fetching fare details...");
       const url = "https://post.rootski.live";
       const response = await axios.post(`${url}/customer/calculatefare/`, {
@@ -101,21 +108,19 @@ useEffect(() => {
 
         // Dispatch fare details
         dispatch(setfareDetails(updatedFare));
-        setLoading(false)
+        setLoading(false);
         // Navigate to the next screen
         router.push("/(services)/(book-consigmnet)/ItemDetais");
       } else {
         Alert.alert("Error", "Unable to calculate fare. Please try again.");
-        setLoading(false)
+        setLoading(false);
       }
     } catch (error) {
       Alert.alert("Error", "Something went wrong. Please try again.");
       console.error("Error fetching fare details:", error);
-      setLoading(false)
+      setLoading(false);
     }
   };
-
- 
 
   const handlePincodeChange = async (text: string) => {
     setReceiverAddressDetails((prev) => ({ ...prev, pincode: text }));
@@ -152,7 +157,7 @@ useEffect(() => {
       }
     }
   };
-  const moveToBack = () => {  
+  const moveToBack = () => {
     router.push("/(services)/(book-consigmnet)/AddressDetails");
   };
   return (
