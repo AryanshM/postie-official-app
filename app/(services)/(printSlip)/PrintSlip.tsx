@@ -1,3 +1,4 @@
+import React, { useState, useEffect, useRef } from "react";
 import {
   View,
   Text,
@@ -5,20 +6,29 @@ import {
   TextInput,
   TouchableOpacity,
   Alert,
+  ScrollView,
+  Dimensions,
+  Animated,
 } from "react-native";
-import React from "react";
-import { useFonts } from "expo-font";
 import { useRouter } from "expo-router";
 import { images } from "@/constants";
-import Ionicons from "@expo/vector-icons/Ionicons";
 import api from "@/hooks/api/retrievToken";
-import * as SecureStore from "expo-secure-store";
-import InputField from "@/components/InputField";
+
+const width = Dimensions.get("window").width;
 
 const PrintSlip = () => {
-  const [consignmentID, setConsignmentID] = React.useState(" ");
+  const [consignmentID, setConsignmentID] = useState("");
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const scrollX = useRef(new Animated.Value(0)).current;
+  const scrollViewRef = useRef<ScrollView>(null);
   const router = useRouter();
-  const [loading, setLoading] = React.useState(false);
+
+  const banners = [
+    { source: images.printSlip1 },
+    { source: images.printSlip3 },
+    { source: images.printSlip2 },
+  ];
 
   const handleNext = async () => {
     setLoading(true);
@@ -39,61 +49,94 @@ const PrintSlip = () => {
           },
         });
       } else {
-        console.log("Error in printSlip handleNext", response.data.message);
+        Alert.alert("Error", response.data.message || "An error occurred.");
       }
     } catch (error) {
-      if (error instanceof Error) {
-        console.log("Error in printSlip handleNext", error.message);
-      } else {
-        console.log("Error in printSlip handleNext", error);
-      }
       Alert.alert("Error", "Invalid Consignment ID");
     } finally {
       setLoading(false);
     }
   };
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const nextIndex = (activeIndex + 1) % banners.length;
+      setActiveIndex(nextIndex);
+      scrollViewRef.current?.scrollTo({
+        x: nextIndex * width,
+        animated: true,
+      });
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [activeIndex]);
+
+  const handleScroll = (event: any) => {
+    const scrollPosition = event.nativeEvent.contentOffset.x;
+    const currentIndex = Math.round(scrollPosition / width);
+    setActiveIndex(currentIndex);
+  };
+
   return (
     <View className="flex-1 bg-[#F8FAFC]">
-      {/* Hero Image */}
-      <Image
-        source={images.printSlipImage}
-        style={{
-          resizeMode: "contain",
-          alignSelf: "center",
-        }}
-        className="w-[100%] h-[300px] mt-6 "
-      />
+      {/* Banner Section */}
+      <View className="mt-6">
+        <ScrollView
+          ref={scrollViewRef}
+          horizontal
+          pagingEnabled
+          onScroll={Animated.event(
+            [{ nativeEvent: { contentOffset: { x: scrollX } } }],
+            { useNativeDriver: false, listener: handleScroll }
+          )}
+          scrollEventThrottle={16}
+          showsHorizontalScrollIndicator={false}
+        >
+          {banners.map((banner, index) => (
+            <View
+              key={index}
+              style={{
+                width: width,
+                alignItems: "center",
+              }}
+            >
+              <Image
+                source={banner.source}
+                style={{
+                  width: width * 1.3,
+                  height: 350,
+                  resizeMode: "contain",
+                  borderRadius: 10,
+                }}
+              />
+            </View>
+          ))}
+        </ScrollView>
+
+       
+      </View>
 
       {/* Header Text */}
       <View className="items-center mt-6 px-6">
-        <Text
-          className="text-2xl font-bold text-[#333] text-center"
-          style={{ fontFamily: "PoppinsBold" }}
-        >
+        <Text className="text-2xl font-bold text-[#333] text-center">
           Ready to Serve You!
         </Text>
-        <Text
-          className="text-lg text-[#555] text-center mt-2"
-          style={{ fontFamily: "PoppinsRegular" }}
-        >
+        <Text className="text-lg text-[#555] text-center mt-2">
           Enter your consignment ID below to proceed.
         </Text>
       </View>
 
       {/* Input Section */}
       <View className="items-center mt-8">
-        <View className="flex1 items-center p-2 w-[90%]">
-          <TextInput
-            className="border border-gray-200 bg-[#F9F9F9] rounded-lg py-3 px-3 text-lg shadow-2xl w-full"
-            placeholder="Enter Consignment ID"
-            placeholderTextColor="#C4bfb6"
-            value={consignmentID}
-            onChangeText={(text) => setConsignmentID(text)}
-            editable={!loading}
-            multiline={false}
-          />
-        </View>
+        <TextInput
+          className="border border-gray-200 bg-[#F9F9F9] rounded-lg py-3 px-3 text-lg shadow-2xl w-[90%]"
+          placeholder="Enter Consignment ID"
+          placeholderTextColor="#C4bfb6"
+          value={consignmentID}
+          onChangeText={(text) => setConsignmentID(text)}
+          editable={!loading}
+          multiline={false}
+        />
 
         {/* Next Button */}
         <TouchableOpacity
@@ -101,11 +144,7 @@ const PrintSlip = () => {
           className="w-[40%] py-3 bg-primaryColor rounded-lg items-center mt-6"
         >
           <Text className="text-white mt-1 text-lg">
-            {loading ? (
-              "Loading..."
-            ) : (
-              "Next"
-            )}
+            {loading ? "Loading..." : "Next"}
           </Text>
         </TouchableOpacity>
       </View>
@@ -113,12 +152,10 @@ const PrintSlip = () => {
       {/* OR Section */}
       <View className="items-center mt-8">
         <Text className="text-lg text-[#777]">OR</Text>
-
-        {/* Create New Consignment */}
         <TouchableOpacity
-          onPress={() => {
-            router.replace("/(services)/(book-consigmnet)/ArticleDetails");
-          }}
+          onPress={() =>
+            router.replace("/(services)/(book-consigmnet)/ArticleDetails")
+          }
           className="mt-6"
         >
           <Text className="text-lg text-[#CD3431] underline">

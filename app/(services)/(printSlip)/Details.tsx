@@ -183,19 +183,23 @@ const Details = () => {
         <View className="flex-row justify-evenly mb-4">
           <TouchableOpacity
             onPress={() => setEditMode("sender")}
-            className={`py-3 px-6 rounded-lg ${
-              editMode === "sender" ? "bg-red-500" : "bg-gray-300"
+            className={`py-3 px-6 rounded-lg  ${
+              editMode === "sender" ? " border-b text-red-600 border-b-red-600" : " "
             }`}
           >
-            <Text className="text-white font-semibold">Sender Details</Text>
+            <Text className={` font-semibold ${
+              editMode === "sender" ? "  text-red-500 " : "text-gray-900"
+            }`}>Sender Details</Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => setEditMode("receiver")}
-            className={`py-3 px-6 rounded-lg ${
-              editMode === "receiver" ? "bg-red-500" : "bg-gray-300"
+            className={`py-3 px-6 rounded-lg  ${
+              editMode === "receiver" ? " border-b  border-b-red-600" : ""
             }`}
           >
-            <Text className="text-white font-semibold">Receiver Details</Text>
+            <Text className={` font-semibold ${
+              editMode === "receiver" ? "  text-red-500 " : "text-gray-900"
+            }`}>Receiver Details</Text>
           </TouchableOpacity>
         </View>
 

@@ -23,6 +23,10 @@ import pacKage from "../assets/images/package.png";
 import complaint from "../assets/images/complaint.png";
 import printSlipImage from "../assets/images/printSlipImage.png";
 import createIllustration from "../assets/images/createIllustration.png";
+import printSlip2 from "../assets/images/printSlip2.png";
+import printSlip3 from "../assets/images/printSlip3.png";
+import printSlip1 from "../assets/images/printSlip1.png";
+
 const images = {
   delivery,
   splash,
@@ -48,5 +52,8 @@ const images = {
   complaint,
   printSlipImage,
   createIllustration,
+  printSlip2,
+  printSlip3,
+  printSlip1,
 };
 export default images;
