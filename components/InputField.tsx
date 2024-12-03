@@ -2,7 +2,7 @@ import { View, Text, TextInput, KeyboardTypeOptions } from "react-native";
 import React from "react";
 
 interface InputFieldProps {
-  heading: string;
+  heading ?: string;
   value: string;
   placeholder?: string;
   onChangeText?: (text: string) => void;

@@ -92,20 +92,7 @@ const Home = () => {
     router.push("/(services)/(complaints)/ComplaintStatus");
   };
 
-  const handleLocation = () => {
-    router.push("/(services)/postOfficeLocator");
-  };
-
-  const handleTrackTrace = () => {
-    router.push("/(services)/trackTrace");
-  };
-  const handleFareCalculator = () => {
-    router.push("/(services)/(fare-calculator)/SenderDetails");
-  };
-
-  const handleComplaint = () => {
-    router.push("/(services)/(complaint)/ComplaintStatus");
-  };
+ 
 
   const handlePrintSlip = () => {
     router.push("/(services)/(printSlip)/PrintSlip");
@@ -117,8 +104,6 @@ const Home = () => {
 
   const handleCheckIn = () => {
     router.push("/(services)/(check-in)/CheckIn");
-
-    ``;
   };
 
   const handleCheckoutDelivery = () => {
@@ -203,11 +188,9 @@ const Home = () => {
   let greeting = "Namaste";
 
   if (timeOfDay < 12) {
-    greeting = "Shubh Prabhat";
-  } else if (timeOfDay < 18) {
-    greeting = "Shubh Sandhya";
+    greeting = "Good Morning";
   } else {
-    greeting = "Shubh Ratri";
+    greeting = "Good Evening";
   }
 
   return (
@@ -240,14 +223,14 @@ const Home = () => {
                 className="text-white font-semibold"
                 style={[{ fontSize: isTablet ? 22 : 18 }]}
               >
-                {greeting}, {data?.data?.first_name}!
+                {greeting}, {data?.first_name}!
               </Text>
               {/* Phone Number below Greeting */}
               <Text
                 className="text-white "
                 style={{ fontSize: isTablet ? 15 : 12 }}
               >
-                {data?.phone_number}
+                {data?.city_district}{" "}{data?.state}{"-"}{String(data?.pincode)}
               </Text>
             </View>
           </View>
@@ -258,21 +241,14 @@ const Home = () => {
           </View>
         </View>
 
-        <View className="items-center  m-2">
-          <Text className="text-2xl font-bold text-white">
-            All-In-One Access –
-          </Text>
-          <Text className="text-2xl font-bold text-white">
-            Simplify Your Day!
-          </Text>
-        </View>
+        
       </View>
 
       {/* Main Content Section */}
-      <View className="flex-1 bg-[#F5F5F5] -mt-[7%] rounded-t-3xl pt-6  shadow-md">
+      <View className="flex-1 bg-[#F5F5F5] -mt-[7%] rounded-tl-[7%] pt-6  shadow-md">
         <ScrollView>
           {/* Banner Section */}
-          <View className="flex-1 bg-[#F5F5F5]">
+          <View className="flex-1 mt-8 mx-1 bg-[#F5F5F5]">
             <ScrollView
               ref={scrollViewRef}
               horizontal
@@ -289,7 +265,7 @@ const Home = () => {
                   key={index}
                   style={{
                     width: width,
-                    padding: 10,
+                    
                     justifyContent: "center",
                     alignItems: "center",
                   }}

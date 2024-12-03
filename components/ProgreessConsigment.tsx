@@ -8,10 +8,12 @@ export default function ProgreessConsigment({
   currentSteps,
   heading,
   subheading,
+  handleBack,
 }: {
   currentSteps: number;
   heading?: string;
   subheading?: string;
+  handleBack: () => void;
 }) {
   const router = useRouter();
   const width = Dimensions.get("window").width;
@@ -19,7 +21,7 @@ export default function ProgreessConsigment({
   const steps = [
     { id: 1, name: "Article Details", image: images.articleDetails },
     { id: 2, name: "Address Details", image: images.addressDetails },
-    { id: 3, name: "Pickup Request", image: images.pickupRequest },
+
     { id: 4, name: "Item Details", image: images.itemDetails },
     { id: 5, name: "Payment", image: images.pay },
   ];
@@ -32,15 +34,10 @@ export default function ProgreessConsigment({
           position: "absolute",
         }}
       >
-        <TouchableOpacity
-          onPress={() => {
-            router.replace("/(home-screen)/(spo)/(tabs)/Home");
-            console.log("back to home");
-          }}
-        >
+        <TouchableOpacity onPress={handleBack}>
           <Text
             style={{
-              fontSize: 50,
+              fontSize: 45,
               color: "#CD3431",
             }}
           >

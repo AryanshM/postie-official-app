@@ -1,6 +1,6 @@
 import axios from "axios";
 import * as SecureStore from "expo-secure-store";
-import { navigateToLogin } from "@/components/NavigateToLogin";
+import { useNavigateToLogin } from "@/components/NavigateToLogin";
 
 const api = axios.create({
   baseURL: "https://post.rootski.live",
@@ -22,8 +22,8 @@ api.interceptors.response.use(
       if (refreshToken) {
         try {
           const refreshResponse = await axios.post(
-            "https://post.rootski.live/customer/customerrefreshtoken/",
-            { refresh: refreshToken }, // Ensure the correct key is used
+            "https://post.rootski.live/employee/access_byrefresh/",
+            { refresh: refreshToken },
           );
           const newAccessToken = refreshResponse.data.access;
           await SecureStore.setItemAsync("accessToken", newAccessToken);
@@ -35,11 +35,11 @@ api.interceptors.response.use(
           console.error("Token refresh failed:", refreshError);
           await SecureStore.deleteItemAsync("accessToken");
           await SecureStore.deleteItemAsync("refreshToken");
-          navigateToLogin(); // Ensure this works correctly
+          useNavigateToLogin(); 
         }
       } else {
         console.error("Refresh token missing");
-        navigateToLogin();
+        useNavigateToLogin();
       }
     }
     return Promise.reject(error);

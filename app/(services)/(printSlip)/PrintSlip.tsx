@@ -1,91 +1,127 @@
 import {
   View,
   Text,
-  ScrollView,
-  Animated,
-  Dimensions,
   Image,
   TextInput,
+  TouchableOpacity,
+  Alert,
 } from "react-native";
-import React, { useEffect, useState } from "react";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { images } from "@/constants";
-import Banner from "@/components/Banner";
-import ServiceCard from "@/components/ServiceCard";
-import { router, useRouter } from "expo-router";
-import { useDispatch, useSelector } from "react-redux";
-import { fetchData } from "@/redux/slices/userDataSlice";
-import store from "@/redux/store";
-import {
-  green100,
-  white,
-} from "react-native-paper/lib/typescript/styles/themes/v2/colors";
+import React from "react";
 import { useFonts } from "expo-font";
-import { TouchableOpacity } from "react-native";
+import { useRouter } from "expo-router";
+import { images } from "@/constants";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import api from "@/hooks/api/retrievToken";
+import * as SecureStore from "expo-secure-store";
+import InputField from "@/components/InputField";
 
 const PrintSlip = () => {
-  const [fonts] = useFonts({
-    RobotoBold: require("../../../assets/fonts/Roboto-Bold.ttf"), // Update the path as needed
-    RobotoRegular: require("../../../assets/fonts/Roboto-Regular.ttf"),
-    PoppinsRegular: require("../../../assets/fonts/Poppins-Regular.ttf"),
-    PoppinsBold: require("../../../assets/fonts/Poppins-Bold.ttf"),
-  });
+  const [consignmentID, setConsignmentID] = React.useState(" ");
+  const router = useRouter();
+  const [loading, setLoading] = React.useState(false);
 
-  const handleNext = () => {
-    router.replace("/(services)/(printSlip)/Details");
+  const handleNext = async () => {
+    setLoading(true);
+    try {
+      const response = await api.post("/employee/get_consignment_details/", {
+        consignment_id: Number(consignmentID),
+      });
+      if (response.status === 200) {
+        setConsignmentID("");
+        router.push({
+          pathname: "/(services)/(printSlip)/Details",
+          params: {
+            ...response.data,
+            qrCode: JSON.stringify(response.data.qr_url),
+            order: JSON.stringify(response.data.order),
+            sender_details: JSON.stringify(response.data.sender_details),
+            receiver_details: JSON.stringify(response.data.receiver_details),
+          },
+        });
+      } else {
+        console.log("Error in printSlip handleNext", response.data.message);
+      }
+    } catch (error) {
+      if (error instanceof Error) {
+        console.log("Error in printSlip handleNext", error.message);
+      } else {
+        console.log("Error in printSlip handleNext", error);
+      }
+      Alert.alert("Error", "Invalid Consignment ID");
+    } finally {
+      setLoading(false);
+    }
   };
-  return (
-    <View className="flex-1 bg-[#F5F5F5] rounded-t-3xl pt-6  shadow-md ">
-      <Image
-        style={{ height: 350, marginHorizontal: 30, width: "auto" }}
-        source={images.printSlipImage}
-      ></Image>
 
-      <View className="items-center ">
-        <Text className="text-xl" style={{ fontFamily: "PoppinsBold" }}>
+  return (
+    <View className="flex-1 bg-[#F8FAFC]">
+      {/* Hero Image */}
+      <Image
+        source={images.printSlipImage}
+        style={{
+          resizeMode: "contain",
+          alignSelf: "center",
+        }}
+        className="w-[100%] h-[300px] mt-6 "
+      />
+
+      {/* Header Text */}
+      <View className="items-center mt-6 px-6">
+        <Text
+          className="text-2xl font-bold text-[#333] text-center"
+          style={{ fontFamily: "PoppinsBold" }}
+        >
           Ready to Serve You!
         </Text>
-
-        <Text style={{ fontFamily: "PoppinsBold" }} className="text-xl">
-          Enter Your Consignment ID First.
+        <Text
+          className="text-lg text-[#555] text-center mt-2"
+          style={{ fontFamily: "PoppinsRegular" }}
+        >
+          Enter your consignment ID below to proceed.
         </Text>
       </View>
 
-      <View className="items-center mt-10">
-        <View
-          className={`flex-row w-[90%] border-2 rounded-xl ${
-            false
-              ? "border-green-500 bg-green-50 text-green-700"
-              : "border-red-600/70 bg-red-50/50 text-red-700"
-          }`}
-        >
+      {/* Input Section */}
+      <View className="items-center mt-8">
+        <View className="flex1 items-center p-2 w-[90%]">
           <TextInput
-            className="flex-1 p-3 text-xl "
-            placeholder="ex. 210866594"
+            className="border border-gray-200 bg-[#F9F9F9] rounded-lg py-3 px-3 text-lg shadow-2xl w-full"
+            placeholder="Enter Consignment ID"
+            placeholderTextColor="#C4bfb6"
+            value={consignmentID}
+            onChangeText={(text) => setConsignmentID(text)}
+            editable={!loading}
+            multiline={false}
           />
         </View>
+
+        {/* Next Button */}
         <TouchableOpacity
-          className="w-[45%] bg-[#CD3431] rounded-lg p-4 mt-6 items-center"
-          accessible={true}
-          accessibilityLabel=""
           onPress={handleNext}
+          className="w-[40%] py-3 bg-primaryColor rounded-lg items-center mt-6"
         >
-          <Text className="text-white text-lg font-semibold ">Next</Text>
+          <Text className="text-white mt-1 text-lg">
+            {loading ? (
+              "Loading..."
+            ) : (
+              "Next"
+            )}
+          </Text>
         </TouchableOpacity>
+      </View>
 
-        <Text className="mt-6" style={{ fontFamily: "PoppinsRegular" }}>
-          OR{" "}
-        </Text>
+      {/* OR Section */}
+      <View className="items-center mt-8">
+        <Text className="text-lg text-[#777]">OR</Text>
 
+        {/* Create New Consignment */}
         <TouchableOpacity
           onPress={() => {
             router.replace("/(services)/(book-consigmnet)/ArticleDetails");
           }}
+          className="mt-6"
         >
-          <Text
-            className="text-2xl mt-6 color-[#CD3431]"
-            style={{ fontFamily: "PoppinsBold" }}
-          >
+          <Text className="text-lg text-[#CD3431] underline">
             Create New Consignment →
           </Text>
         </TouchableOpacity>

@@ -8,7 +8,7 @@ import * as SecureStore from "expo-secure-store";
 
 export const fetchData = createAsyncThunk("data/fetchData", async () => {
   const accessToken = await SecureStore.getItemAsync("accessToken");
-  const response = await api.get("/customer/customerprofile/", {
+  const response = await api.get("/employee/get_employee_details/", {
     headers: {
       Authorization: `Bearer ${accessToken}`,
     },

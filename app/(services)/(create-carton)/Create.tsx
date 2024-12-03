@@ -1,102 +1,125 @@
-import { View, Text, Image } from "react-native";
-import React, { useState } from "react";
+import { View, Text, Image, TextInput, TouchableOpacity } from "react-native";
+import React from "react";
 import { useFonts } from "expo-font";
-import { TextInput } from "react-native";
-import { TouchableOpacity } from "react-native";
-import { ScrollView } from "react-native";
 import { useRouter } from "expo-router";
-import { icons } from "@/constants";
-import { images } from "@/constants";
+import { icons, images } from "@/constants";
+import { Ionicons } from "@expo/vector-icons";
+
 const Create = () => {
   const [fontsLoaded] = useFonts({
-    RobotoBold: require("../../../assets/fonts/Roboto-Bold.ttf"), // Update the paths as needed
+    RobotoBold: require("../../../assets/fonts/Roboto-Bold.ttf"),
     RobotoRegular: require("../../../assets/fonts/Roboto-Regular.ttf"),
     PoppinsRegular: require("../../../assets/fonts/Poppins-Regular.ttf"),
     PoppinsBold: require("../../../assets/fonts/Poppins-Bold.ttf"),
   });
+
   const router = useRouter();
 
+  if (!fontsLoaded) return null;
+
   return (
-    <View>
-      <View className="flex-row items-center">
+    <View className="flex-1 bg-[#F8FAFC] px-4">
+      {/* Header */}
+      <View className="flex-row items-center mt-6">
         <TouchableOpacity
-          className="mb-6"
-          onPress={() => {
-            router.replace("/(home-screen)/(spo)/(tabs)/Home");
-            console.log("back to home");
-          }}
+          onPress={() => router.replace("/(home-screen)/(spo)/(tabs)/Home")}
+          className="p-2 bg-[#ECECEC] rounded-full"
         >
-          <Text
-            style={{
-              fontSize: 50,
-              color: "#CD3431",
-            }}
-          >
-            ←
-          </Text>
+          <Ionicons name="arrow-back-outline" size={26} color="#333" />
         </TouchableOpacity>
-        <Text className="text-xl " style={{ fontFamily: "PoppinsBold" }}>
-          Cartons
+        <Text
+          className="text-xl font-semibold ml-4"
+          style={{ fontFamily: "PoppinsBold", color: "#333" }}
+        >
+          Create Cartons
         </Text>
       </View>
 
-      {/* search button */}
-      <View className="items-center">
-        <View
-          className="flex-row items-center"
-          style={{
-            backgroundColor: "white",
-            paddingHorizontal: 10,
-            width: 375,
-            borderRadius: 30,
-          }}
-        >
-          <Image source={icons.search} />
-
-          <TextInput
-            style={{ fontFamily: "PoppinsRegular" }}
-            placeholder="Enter Consignment ID"
-          />
-        </View>
-
-        <View className="items-center">
-          <Text
-            className="text-2xl mt-6 text-center"
-            style={{ fontFamily: "PoppinsRegular" }}
-          >
-            For creating carton
-          </Text>
-          <Text
-            className="text-2xl text-center"
-            style={{ fontFamily: "PoppinsRegular" }}
-          >
-            click on New Cartons
-          </Text>
-        </View>
-
-        <View className="w-full" style={{ height: 340}}>
-          <Image
-            style={{flex:1, resizeMode: "contain", width:"auto", margin:30}}
-            source={images.createIllustration}
-          >
-         </Image>
-          
-        </View>
-
-        <View>
-          <Text className="text-2xl" style={{fontFamily: "PoppinsRegular"}}>Today’s all container at one place</Text>
-        </View>
+      {/* Search Bar */}
+      <View
+        className="flex-row gap-1 items-center mt-6 px-4 py-1 mb-6"
+        style={{
+          backgroundColor: "#FFF",
+          borderRadius: 15,
+          shadowColor: "#000",
+          shadowOpacity: 0.1,
+          shadowRadius: 5,
+          elevation: 4,
+        }}
+      >
+        <Ionicons name="search-outline" size={22} className="mb-1" color="#999" />
+        <TextInput
+          className="ml-3 flex-1  text-base"
+          placeholder="Search cartons by ID"
+          placeholderTextColor="#999"
+          style={{ fontFamily: "PoppinsRegular" }}
+        />
       </View>
-    
-      <View style={{
-            position: "absolute", backgroundColor:"#CD3431", top:325, right:40, padding:20, borderRadius: 20
-          }} className="flex align-center justify-center">
-            <TouchableOpacity>
-            <Text className="text-xl text-white" style={{fontFamily:"PoppinsBold"}}>
-              + New Carton
-            </Text>
-         </TouchableOpacity>
-          </View>
+
+      {/* Illustration and Text */}
+      <View className="items-center mb-8">
+        <Text
+          className="text-lg text-center mb-1"
+          style={{ fontFamily: "PoppinsRegular", color: "#333" }}
+        >
+          Easily create new cartons
+        </Text>
+        <Text
+          className="text-sm text-center text-[#999] mb-4 px-4"
+          style={{ fontFamily: "PoppinsRegular" }}
+        >
+          Click the button below to create a new carton for today’s consignment.
+        </Text>
+
+        <Image
+          source={images.createIllustration}
+          style={{ width: "100%", height: 200, resizeMode: "contain" }}
+        />
+      </View>
+
+      {/* Highlight Section */}
+      <View
+        className="w-full py-5 px-6 rounded-lg"
+        style={{
+          backgroundColor: "#FFF",
+          shadowColor: "#000",
+          shadowOpacity: 0.05,
+          shadowRadius: 8,
+          elevation: 3,
+        }}
+      >
+        <Text
+          className="text-base text-center mb-1"
+          style={{ fontFamily: "PoppinsBold", color: "#333" }}
+        >
+          Manage your cartons efficiently
+        </Text>
+        <Text
+          className="text-sm text-center text-[#777]"
+          style={{ fontFamily: "PoppinsRegular" }}
+        >
+          View, create, and manage all containers in one place.
+        </Text>
+      </View>
+
+      {/* New Carton Button */}
+      <TouchableOpacity
+        onPress={() => console.log("Create New Carton")}
+        className="absolute bottom-10 left-6 right-6 bg-[#CD3431] py-4 rounded-lg"
+        style={{
+          shadowColor: "#CD3431",
+          shadowOpacity: 0.2,
+          shadowRadius: 10,
+          elevation: 5,
+        }}
+      >
+        <Text
+          className="text-white text-center text-lg"
+          style={{ fontFamily: "PoppinsBold" }}
+        >
+          + Create New Carton
+        </Text>
+      </TouchableOpacity>
     </View>
   );
 };

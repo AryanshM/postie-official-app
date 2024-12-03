@@ -11,8 +11,11 @@ import InputField from "@/components/InputField";
 import DropDownPicker from "react-native-dropdown-picker";
 import { useRouter } from "expo-router";
 import MovingButton from "@/components/MovingButton";
+import { useDispatch } from "react-redux";
+import { setarticleDetails } from "@/redux/slices/consignmentSlice"; 
 
 export default function ArticleDetails() {
+  const dispatch = useDispatch();
   const width = Dimensions.get("window").width;
   const [articleDetails, setArticleDetails] = useState({
     type: "",
@@ -41,7 +44,7 @@ export default function ArticleDetails() {
   ]);
 
   let moveToBack = () => {
-    router.push("/(home-screen)/Home");
+    router.push("/(home-screen)/(spo)/(tabs)/Home");
   };
 
   const moveToNext = () => {
@@ -57,6 +60,8 @@ export default function ArticleDetails() {
       alert("Please fill in all required details.");
       return;
     }
+  
+    dispatch(setarticleDetails(articleDetails));
     router.push("/(services)/(book-consigmnet)/AddressDetails");
   };
 
@@ -67,6 +72,7 @@ export default function ArticleDetails() {
         currentSteps={1}
         heading="Article Details"
         subheading=" Please provide the details of your package"
+        handleBack={moveToBack}
       />
 
       {/* Article Details */}
@@ -113,7 +119,7 @@ export default function ArticleDetails() {
             }}
             placeholderStyle={{
               color: "#C4bfb6",
-              fontWeight: "bold",
+            
             }}
           />
         </View>
@@ -155,7 +161,7 @@ export default function ArticleDetails() {
             }}
             placeholderStyle={{
               color: "#C4bfb6",
-              fontWeight: "bold",
+             
             }}
           />
         </View>

@@ -5,41 +5,117 @@ import {
   ScrollView,
   Dimensions,
   ActivityIndicator,
+  Alert,
 } from "react-native";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ProgreessConsigment from "@/components/ProgreessConsigment";
 import InputField from "@/components/InputField";
 import { useRouter } from "expo-router";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import MovingButton from "@/components/MovingButton";
+import { setfareDetails, setreceiverDetails } from "@/redux/slices/consignmentSlice";
+import axios from "axios";
 
 export default function ReceiverDetails() {
+  
   const { width } = Dimensions.get("window");
   const isTablet = width > 600; // Check if the device is a tablet
   const [loading, setLoading] = useState(false);
   const { data } = useSelector((state: any) => state.userData);
 
+  const receiverDeteails  = useSelector((state: any) => state?.consignment?.receiverDetails);
+  
+
+
   const [receiverAddressDetails, setReceiverAddressDetails] = useState({
-    phone_number: "",
-    first_name: "",
-    last_name: "",
-    email: "",
-    state: "",
-    pincode: "",
+    phone_number: receiverDeteails?.phone_number || "",
+    first_name: receiverDeteails?.first_name || "",
+    last_name: receiverDeteails?.last_name || "",
+    email: receiverDeteails?.email || "",
+    state: receiverDeteails?.state || "",
+    pincode: receiverDeteails?.pincode || "",
     country: "India",
-    city_district: "",
-    address_details: "",
+    city_district: receiverDeteails?.city_district || "",
+    address_details: receiverDeteails?.address_details || "",
   });
 
-  const router = useRouter();
+  console.log(receiverAddressDetails)
 
-  const moveToBack = () => {
-    router.push("/(services)/(book-consigmnet)/AddressDetails");
+
+const router = useRouter();
+const dispatch = useDispatch();
+
+
+const senderDetails = useSelector(
+  (state: any) => state?.consignment?.senderDetails
+);
+const receiverDetails = useSelector(
+  (state: any) => state?.consignment?.receiverDetails
+);
+const articleDetails = useSelector(
+  (state: any) => state?.consignment?.articleDetails
+);
+
+useEffect(() => {
+  dispatch(setreceiverDetails(receiverAddressDetails));
+}, [receiverAddressDetails, dispatch]);
+
+
+  const moveToNext = async () => {
+    if(!receiverAddressDetails.first_name || !receiverAddressDetails.last_name || !receiverAddressDetails.phone_number|| !receiverAddressDetails.address_details|| !receiverAddressDetails.city_district|| !receiverAddressDetails.country|| !receiverAddressDetails.email|| !receiverAddressDetails.pincode|| !receiverAddressDetails.state){
+      Alert.alert("Error", "Please fill out all required fields.")
+      return 
+    }
+    setLoading(true)
+    if (!senderDetails || !receiverDetails || !articleDetails) {
+      Alert.alert("Error", "Please fill out all required details.");
+      setLoading(false)
+      return;
+    }
+
+    
+    try {
+
+      console.log("Fetching fare details...");
+      const url = "https://post.rootski.live";
+      const response = await axios.post(`${url}/customer/calculatefare/`, {
+        sender_pincode: senderDetails?.pincode,
+        receiver_pincode: receiverDetails?.pincode,
+        article_type: articleDetails?.type,
+        service: articleDetails?.service,
+        weight: Number(articleDetails?.weight),
+      });
+
+      if (response.status === 200) {
+        const fare = response?.data;
+        console.log("Fare Details:", fare);
+
+        // Calculate delivery charges
+        const deliveryCharges = fare.cost < 501 ? 20 : 0;
+
+        const updatedFare = {
+          cost: fare.cost,
+          distance: fare.distance,
+          deliveryCharge: deliveryCharges,
+        };
+
+        // Dispatch fare details
+        dispatch(setfareDetails(updatedFare));
+        setLoading(false)
+        // Navigate to the next screen
+        router.push("/(services)/(book-consigmnet)/ItemDetais");
+      } else {
+        Alert.alert("Error", "Unable to calculate fare. Please try again.");
+        setLoading(false)
+      }
+    } catch (error) {
+      Alert.alert("Error", "Something went wrong. Please try again.");
+      console.error("Error fetching fare details:", error);
+      setLoading(false)
+    }
   };
 
-  const moveToNext = () => {
-    router.push("/(services)/(book-consigmnet)/RequestPickup");
-  };
+ 
 
   const handlePincodeChange = async (text: string) => {
     setReceiverAddressDetails((prev) => ({ ...prev, pincode: text }));
@@ -76,6 +152,9 @@ export default function ReceiverDetails() {
       }
     }
   };
+  const moveToBack = () => {  
+    router.push("/(services)/(book-consigmnet)/AddressDetails");
+  };
   return (
     <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
       <View className="flex-1 pb-2 bg-screenBackgroundColor px-4">
@@ -84,6 +163,7 @@ export default function ReceiverDetails() {
           currentSteps={2}
           heading="Receiver Address Details"
           subheading="Please provide receiver details "
+          handleBack={moveToBack}
         />
 
         {/* Receiver Details Card */}

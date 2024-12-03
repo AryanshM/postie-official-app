@@ -30,6 +30,7 @@ export default function Profile() {
   const [err, setError] = useState("");
   const isTablet = width > 600;
 
+  console.log(data);
   // Logout Handling
   const handleLogout = async () => {
     setIsModalVisible(false);
@@ -38,7 +39,7 @@ export default function Profile() {
       await SecureStore.deleteItemAsync("accessToken");
       await SecureStore.deleteItemAsync("refreshToken");
       dispatch(resetUserData());
-      router.replace("/(auth)/signIn/phoneNumberVerify");
+      router.replace("/(auth)/Login");
     } catch (error) {
       console.log(error);
       setError("Please try again later.");
@@ -63,7 +64,7 @@ export default function Profile() {
         if (response?.status === 200) {
           await SecureStore.deleteItemAsync("accessToken");
           await SecureStore.deleteItemAsync("refreshToken");
-          router.replace("/(auth)/signIn/phoneNumberVerify");
+          router.replace("/(auth)/Login");
         }
       }
     } catch (error) {
@@ -151,10 +152,10 @@ export default function Profile() {
             <View className="mx-4 my-10">
               <DetailField
                 label="Full Name"
-                value={`${data?.data?.first_name} ${data?.data?.last_name}`}
+                value={`${data?.first_name} ${data?.last_name}`}
               />
-              <DetailField label="Contact Number" value={data?.phone_number} />
-              <DetailField label="Email ID" value={data?.data?.Email} />
+              <DetailField label="Employee Id" value={data?.Employee_id} />
+              <DetailField label="Employe Of" value={data?.type?.toUpperCase()} />
             </View>
           )}
 
@@ -162,12 +163,12 @@ export default function Profile() {
             <View className="mx-4 my-10">
               <DetailField
                 label="Address"
-                value={data?.data?.address_details}
+                value={data?.address}
               />
-              <DetailField label="District" value={data?.data?.city_district} />
-              <DetailField label="Pincode" value={data?.data?.pincode} />
-              <DetailField label="State" value={data?.data?.state} />
-              <DetailField label="Country" value={data?.data?.country} />
+              <DetailField label="District" value={data?.city_district} />
+              <DetailField label="Pincode" value={String(Number(data?.pincode))} />
+              <DetailField label="State" value={data?.state} />
+              <DetailField label="Country" value="India" />
             </View>
           )}
 

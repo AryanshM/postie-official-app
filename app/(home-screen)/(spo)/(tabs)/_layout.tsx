@@ -1,74 +1,45 @@
-import React from "react";
-import { Image } from "react-native";
-import { Tabs } from "expo-router";
-import icons from "../../../../constants/icons";
-const _layout = () => {
+
+
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { AntDesign, Entypo, Feather, FontAwesome, Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+import Home from "./Home";
+import CreatePackage from "./CreatePackage";
+import MyCartons from "./MyCartons";
+import MyProfile from "./MyProfile";
+
+const Tab = createBottomTabNavigator();
+
+const TabLayout = () => {
   return (
-    <Tabs
+    <Tab.Navigator
       screenOptions={({ route }) => ({
-        headerShown: false,
-        tabBarIcon: ({ focused }) => {
-          let iconSource;
-
-          // Assign different icons based on the tab name
+        tabBarIcon: ({ focused, color, size }) => {
           if (route.name === "Home") {
-            iconSource = focused ? icons.homeActive : icons.homeInactive;
-          } else if (route.name === "CreatePackage") {
-            iconSource = focused
-              ? icons.createPackageActive
-              : icons.createPackageInactive;
-          } else if (route.name === "MyCartons") {
-            iconSource = focused
-              ? icons.myCartonActive
-              : icons.myCartonInactive;
-          } else if (route.name === "MyProfile") {
-            iconSource = focused
-              ? icons.myProfileActive
-              : icons.myProfileInactive;
+            return <FontAwesome name="home" size={24} color={color} />
           }
-
-          return (
-            <Image
-              source={iconSource}
-              style={{
-                width: 24,
-                height: 24,
-                tintColor: focused ? "tomato" : "gray",
-              }}
-              resizeMode="contain"
-            />
-          );
+          if (route.name === "Create Package") {
+            return <Feather name="package" size={24} color={color} />;
+          }
+          if (route.name === "My Cartons") {
+            return <MaterialCommunityIcons name="truck" size={24} color={color} />
+          }
+          if (route.name === "Profile") {
+            return <Ionicons name="person-circle" size={size} color={color} />;
+          }
         },
-        tabBarActiveTintColor: "tomato",
-        tabBarInactiveTintColor: "gray",
+        tabBarActiveTintColor: "#CD3431",
+        tabBarInactiveTintColor: "black",
+        tabBarStyle: {
+          backgroundColor: "#f5f5f5",
+        },
       })}
     >
-      <Tabs.Screen
-        name="Home"
-        options={{
-          tabBarLabel: "Home",
-        }}
-      />
-      <Tabs.Screen
-        name="CreatePackage"
-        options={{
-          tabBarLabel: "Create Package",
-        }}
-      />
-      <Tabs.Screen
-        name="MyCartons"
-        options={{
-          tabBarLabel: "My Cartons",
-        }}
-      />
-      <Tabs.Screen
-        name="MyProfile"
-        options={{
-          tabBarLabel: "My Profile",
-        }}
-      />
-    </Tabs>
+      <Tab.Screen name="Home" component={Home} options={{ headerShown: false }} />
+      <Tab.Screen name="Create Package" component={CreatePackage} options={{ headerShown: false }} />
+      <Tab.Screen name="My Cartons" component={MyCartons} options={{ headerShown: false }} />
+      <Tab.Screen name="Profile" component={MyProfile} options={{ headerShown: false }} />
+    </Tab.Navigator>
   );
 };
 
-export default _layout;
+export default TabLayout;

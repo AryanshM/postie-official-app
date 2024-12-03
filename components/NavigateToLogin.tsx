@@ -1,6 +1,9 @@
 import { useRouter } from "expo-router";
 
-export const navigateToLogin = () => {
+export const useNavigateToLogin = () => {
   const router = useRouter();
-  router.replace("/(auth)/signIn/phoneNumberVerify");
+  const navigateToLogin = () => {
+    router.replace("/(auth)/Login");
+  };
+  return navigateToLogin;
 };
