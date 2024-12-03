@@ -62,6 +62,8 @@ const Details = () => {
     }
   })();
 
+  console.log("Details", order, senderDetail, receiverDetail, qrLink);
+
   useEffect(() => {
     if (qrLink === null) {
       setQrCode(null);
@@ -75,11 +77,13 @@ const Details = () => {
   const handleGenerateQR = async () => {
     setLoadingQR(true);
     try {
+      console.log("Consignment ID:", order?.consignment_id);
       const response = await api.post("/employee/generate_qr/", {
-        consignment_id: order?.consignment_id,
+        "consignment_id": order?.consignment_id,
       });
       if (response.status === 200) {
         console.log("QR Code Generated");
+        
         setQrCode(response?.data.urls.qr_code_url);
         setQrCodeGenerated(true);
       } else {
@@ -87,7 +91,11 @@ const Details = () => {
       }
     } catch (error) {
       Alert.alert("Error", "QR Code Generation Failed");
-      console.log("Error in Details handleGenerateQR", error);
+      if (error instanceof Error) {
+        console.log("Error in Details handleGenerateQR", error.message);
+      } else {
+        console.log("Error in Details handleGenerateQR", error);
+      }
     } finally {
       setLoadingQR(false);
     }
@@ -121,15 +129,6 @@ const Details = () => {
 
   const [senderDetails, setSenderDetails] = useState(senderDetail);
   const [receiverDetails, setReceiverDetails] = useState(receiverDetail);
-
-  const [fontsLoaded] = useFonts({
-    RobotoBold: require("../../../assets/fonts/Roboto-Bold.ttf"),
-    RobotoRegular: require("../../../assets/fonts/Roboto-Regular.ttf"),
-    PoppinsRegular: require("../../../assets/fonts/Poppins-Regular.ttf"),
-    PoppinsBold: require("../../../assets/fonts/Poppins-Bold.ttf"),
-  });
-
-  if (!fontsLoaded) return null;
 
   return (
     <View className="flex-1 bg-screenBackgroundColor p-4">
@@ -312,8 +311,8 @@ const Details = () => {
               heading="Pincode"
               value={
                 editMode === "sender"
-                  ? senderDetails.pincode
-                  : receiverDetails.pincode
+                  ? String(senderDetails.pincode)
+                  : String(receiverDetails.pincode)
               }
               onChangeText={(text) =>
                 editMode === "sender"
