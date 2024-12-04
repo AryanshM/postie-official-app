@@ -104,9 +104,7 @@ const Home = () => {
     router.push("/(services)/(check-in)/CheckIn");
   };
 
-  const handleCheckoutDelivery = () => {
-    router.push("/(services)/(check-out)/CheckOutDelivery");
-  };
+ 
 
   const handleCheckOutHPO = () => {
     router.push("/(services)/(check-out)/CheckOutHPO");
@@ -123,26 +121,23 @@ const Home = () => {
       image: images.banner3,
       onPress: handleCheckIn,
     },
-    {
-      title: "Check out for delivery",
-      image: images.banner4,
-      onPress: handleCheckoutDelivery,
-    },
+    
     {
       title: "Check Out for HPO",
       image: images.banner5,
       onPress: handleCheckOutHPO,
     },
     {
-      title: "Complaints",
-      image: images.banner1,
-      onPress: handleComplaints,
-    },
-    {
       title: "Print Slip",
       image: images.banner6,
       onPress: handlePrintSlip,
     },
+    {
+      title: "Complaints",
+      image: images.banner1,
+      onPress: handleComplaints,
+    },
+   
   ];
 
   const scrollViewRef = React.useRef<ScrollView>(null);

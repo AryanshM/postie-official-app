@@ -12,6 +12,7 @@ import images from "@/constants/images";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import api from "@/hooks/api/retrievToken";
+import { icons } from "@/constants";
 const MyCartonsScreen = () => {
   const [searchText, setSearchText] = useState("");
   const router = useRouter();
@@ -80,7 +81,7 @@ const MyCartonsScreen = () => {
       className="flex bg-white p-4 rounded-lg shadow-md my-2  flex-row gap-6"
     >
       <Image
-        source={images.carton}
+        source={icons.cartonIcon}
         className="w-20 h-20 rounded-md justify-center items-center my-auto"
       />
       <View className=" ">
@@ -119,7 +120,7 @@ const MyCartonsScreen = () => {
         <Text className="text-xl font-semibold ml-4">Cartons List</Text>
       </View>
       {/* Search Bar */}
-      <View className="bg-white px-3 py-2 rounded-md shadow-md mb-6 mt-7 gap-2 flex-row items-center">
+      <View className="bg-white px-3 py-1 rounded-md shadow-md mb-6 mt-7 gap-2 flex-row items-center">
         <Ionicons
           name="search-outline"
           size={22}

@@ -32,6 +32,7 @@ const PrintSlip = () => {
     { source: images.printSlip2 },
   ];
 
+
   const handleNext = async () => {
     setLoading(true);
     try {
@@ -79,8 +80,9 @@ const PrintSlip = () => {
     setActiveIndex(currentIndex);
   };
 
+  const isTablet = width >550
   return (
-    <View className="flex-1 bg-[#F8FAFC]">
+    <View className="flex-1 px-1 bg-[#F8FAFC]">
       {/* Header */}
       <Headers
         heading="Print Slip"
@@ -111,7 +113,7 @@ const PrintSlip = () => {
                 source={banner.source}
                 style={{
                   width: width * 1.3,
-                  height: 350,
+                  height: isTablet ? 350 : 280,
                   resizeMode: "contain",
                   borderRadius: 10,
                 }}
