@@ -1,24 +1,18 @@
-import {
-  View,
-  Text,
-  Image,
-  TextInput,
-  TouchableOpacity,
-  Alert,
-  FlatList,
-} from "react-native";
+import { View, Text, Image, TextInput, TouchableOpacity, Alert, FlatList } from "react-native";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import api from "@/hooks/api/retrievToken";
 import Headers from "@/components/Headers";
 import { images } from "@/constants";
-
+import { ActivityIndicator } from "react-native-paper";
+const { width } = Dimensions.get("window").width;
 const Create = () => {
   const [loading, setLoading] = useState(false);
   const [todayContainers, setTodayContainers] = useState([]);
   const [contentLoading, setContentLoading] = useState(false);
   const router = useRouter();
+  const isTablet = width > 600;
 
   useEffect(() => {
     const fetchTodayContainers = async () => {
@@ -39,7 +33,7 @@ const Create = () => {
 
   // Render each carton card
   const renderTodayCartons = ({ item }) => (
-    <View className="w-64 h-[40%] p-4 m-2 bg-white rounded-lg shadow-lg">
+    <View className={`w-64 ${isTablet ? 'h-[40%]' : 'h-[50%]'} p-4 m-2 bg-white rounded-lg shadow-lg`}>
       {/* QR Image */}
 
       <Image
@@ -83,6 +77,19 @@ const Create = () => {
       setLoading(false);
     }
   };
+
+  if(contentLoading){
+    return (
+      <View className="flex-1 items-center justify-center bg-gray-100 p-6">
+       
+        <Text className="text-gray-600 text-center mb-6">
+          Loading cartons  {"  "}
+          <ActivityIndicator size="small" color="#333" />
+        </Text>
+      </View>
+    );
+  }
+
 
   return (
     <View className="flex-1 bg-[#F8FAFC] px-4">

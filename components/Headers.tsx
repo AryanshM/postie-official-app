@@ -11,13 +11,18 @@ export default function Headers({
 }) {
   return (
     <View className="flex-row items-center mt-6">
-      <TouchableOpacity
-        onPress={back}
-        className="p-2 bg-[#ECECEC] rounded-full"
-      >
-        <Ionicons name="arrow-back-outline" size={26} color="#333" />
-      </TouchableOpacity>
-      <Text className="text-xl font-semibold ml-4">{heading}</Text>
-    </View>
-  );
+    <TouchableOpacity
+      onPress={back}
+      className="p-2 bg-[#ECECEC] rounded-full"
+    >
+      <Ionicons name="arrow-back-outline" size={26} color="#333" />
+    </TouchableOpacity>
+    <Text
+      className="text-xl font-semibold ml-4"
+     
+    >
+      {heading}
+    </Text>
+  </View>
+  )
 }
