@@ -5,6 +5,8 @@ import { useRouter } from "expo-router";
 import { icons, images } from "@/constants";
 import { Ionicons } from "@expo/vector-icons";
 import api from "@/hooks/api/retrievToken";
+import Headers from "@/components/Headers";
+import LottieView from "lottie-react-native";
 
 const Create = () => {
   const [loading , setLoading] = useState(false);
@@ -39,39 +41,19 @@ const Create = () => {
   
   return (
     <View className="flex-1 bg-[#F8FAFC] px-4">
-      {/* Header */}
-      <View className="flex-row items-center mt-6">
-        <TouchableOpacity
-          onPress={() => router.replace("/(home-screen)/(spo)/(tabs)/Home")}
-          className="p-2 bg-[#ECECEC] rounded-full"
-        >
-          <Ionicons name="arrow-back-outline" size={26} color="#333" />
-        </TouchableOpacity>
-        <Text
-          className="text-xl font-semibold ml-4"
-         
-        >
-          Create Cartons
-        </Text>
-      </View>
+      <Headers
+      heading="Create Carton"
+      back={()=>router.back()}
+      />
 
       {/* Search Bar */}
-      <View
-        className="flex-row gap-1 items-center mt-6 px-4 py-1 mb-6"
-        style={{
-          backgroundColor: "#FFF",
-          borderRadius: 15,
-          shadowColor: "#000",
-          shadowOpacity: 0.1,
-          shadowRadius: 5,
-          elevation: 4,
-        }}
-      >
-        <Ionicons name="search-outline" size={22} className="mb-1" color="#999" />
+      <View className="bg-white px-3 py-1 rounded-md shadow-md mb-6 mt-7 gap-2 flex-row items-center">
+      <Ionicons name="search-outline" size={22} className="mb-1" color="#999" />
         <TextInput
-          className="ml-3 flex-1  text-base"
+          className="flex-1 text-base text-[#333]"
           placeholder="Search cartons by ID"
           placeholderTextColor="#999"
+          
           
         />
       </View>
@@ -95,32 +77,21 @@ const Create = () => {
           source={images.createIllustration}
           style={{ width: "100%", height: 200, resizeMode: "contain" }}
         />
+       
       </View>
+      {/* <LottieView
+          source={ require("../../../assets/images/orderCompletion.json")}
+          autoPlay
+          loop
+          style={{
+            marginBottom: 60,
+            width:  300,
+            height:  300,
+            backgroundColor: "transparent",
+          }}
+        /> */}
 
-      {/* Highlight Section */}
-      <View
-        className="w-full py-5 px-6 rounded-lg"
-        style={{
-          backgroundColor: "#FFF",
-          shadowColor: "#000",
-          shadowOpacity: 0.05,
-          shadowRadius: 8,
-          elevation: 3,
-        }}
-      >
-        <Text
-          className="text-base text-center mb-1"
-          
-        >
-          Manage your cartons efficiently
-        </Text>
-        <Text
-          className="text-sm text-center text-[#777]"
-          style={{ fontFamily: "PoppinsRegular" }}
-        >
-          View, create, and manage all containers in one place.
-        </Text>
-      </View>
+     
 
       {/* New Carton Button */}
       <TouchableOpacity

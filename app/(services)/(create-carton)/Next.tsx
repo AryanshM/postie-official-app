@@ -3,12 +3,14 @@ import { View, Text, Image, ScrollView, TouchableOpacity, Alert, ActivityIndicat
 import * as Print from "expo-print";
 import { useLocalSearchParams } from "expo-router";
 import api from "@/hooks/api/retrievToken";
-
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 const Next = () => {
   const val = useLocalSearchParams();
   const cartonId = JSON.parse(val.container_id as string);
   const [loading, setLoading] = useState(false);
   const [data1, setData] = useState<any>(null); 
+  const router = useRouter();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -164,8 +166,34 @@ const Next = () => {
   return (
     <ScrollView className="flex-1 bg-[#F9F9F9] p-4">
       {/* Header */}
+      <View className="flex flex-row justify-between">
+      <View className="flex-row items-center my-6">
+        <TouchableOpacity
+          onPress={() => router.replace("/(home-screen)/(spo)/(tabs)/Home")}
+          className="p-2 bg-[#ECECEC] rounded-full"
+        >
+          <Ionicons name="arrow-back-outline" size={26} color="#333" />
+        </TouchableOpacity>
+        <Text
+          className="text-xl font-semibold ml-4"
+         
+        >
+          Carton Detail
+        </Text>
+      </View>
+
+      
+      <TouchableOpacity onPress={printDocument} className="my-6 py-3 px-6 bg-primaryColor rounded-md shadow-lg">
+          <Text className="text-screenBackgroundColor">Print</Text>
+        </TouchableOpacity>
+      
+      </View>
+      
       <View className="bg-white p-6 rounded-lg shadow-md mb-6">
-        <Text className="text-2xl font-bold text-[#333] mb-2">Container Details</Text>
+        <View className="flex flex-row justify-between">
+        <Text className="text-2xl flex-1 font-bold text-[#333] mb-2">Container Details</Text>
+        
+        </View>
         <Text className="text-sm text-[#777] mb-1">
           Container ID: {data1.container_id}
         </Text>
@@ -213,13 +241,13 @@ const Next = () => {
         ))}
       </View>
 
-      {/* Print Button */}
+      {/* Print Button
       <TouchableOpacity
         className="bg-primaryColor absolute -bottom-8 right-3 items-center py-2 px-6 rounded-md self-center"
         onPress={printDocument}
       >
         <Text className="text-white text-lg font-semibold">Print Container Details</Text>
-      </TouchableOpacity>
+      </TouchableOpacity> */}
     </ScrollView>
   );
 };

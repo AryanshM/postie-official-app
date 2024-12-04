@@ -13,6 +13,8 @@ import {
 import { useRouter } from "expo-router";
 import { images } from "@/constants";
 import api from "@/hooks/api/retrievToken";
+import { Ionicons } from "@expo/vector-icons";
+import Headers from "@/components/Headers";
 
 const width = Dimensions.get("window").width;
 
@@ -79,6 +81,11 @@ const PrintSlip = () => {
 
   return (
     <View className="flex-1 bg-[#F8FAFC]">
+      {/* Header */}
+      <Headers
+        heading="Print Slip"
+        back={() => router.replace("/(home-screen)/(spo)/(tabs)/Home")}
+      />
       {/* Banner Section */}
       <View className="mt-6">
         <ScrollView
