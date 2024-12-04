@@ -30,7 +30,6 @@ export default function Profile() {
   const [err, setError] = useState("");
   const isTablet = width > 600;
 
-  
   // Logout Handling
   const handleLogout = async () => {
     setIsModalVisible(false);

@@ -1,4 +1,12 @@
-import { View, Text, Image, TextInput, TouchableOpacity, Alert, FlatList } from "react-native";
+import {
+  View,
+  Text,
+  Image,
+  TextInput,
+  TouchableOpacity,
+  Alert,
+  FlatList,
+} from "react-native";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
@@ -33,7 +41,7 @@ const Create = () => {
   const renderTodayCartons = ({ item }) => (
     <View className="w-64 h-[40%] p-4 m-2 bg-white rounded-lg shadow-lg">
       {/* QR Image */}
-      
+
       <Image
         source={{ uri: item?.qr?.qr_url }}
         className="w-full h-44 rounded-md mb-4"
@@ -109,9 +117,12 @@ const Create = () => {
       {/* Illustration and Info */}
       {todayContainers.length === 0 && (
         <View className="items-center mb-8">
-          <Text className="text-lg text-center mb-1">Easily create new cartons</Text>
+          <Text className="text-lg text-center mb-1">
+            Easily create new cartons
+          </Text>
           <Text className="text-sm text-center text-[#999] mb-4 px-4">
-            Click the button below to create a new carton for today’s consignment.
+            Click the button below to create a new carton for today’s
+            consignment.
           </Text>
           <Image
             source={images.createIllustration}
@@ -123,20 +134,20 @@ const Create = () => {
       {/* Horizontal Scrollable Cartons List */}
       {todayContainers.length > 0 && (
         <>
-        <View className="flex justify-center items-center  mb-4">
-          <Text className="text-2xl font-semiBold">Todays's Cortons</Text>
+          <View className="flex justify-center items-center  mb-4">
+            <Text className="text-2xl font-semiBold">Todays's Cortons</Text>
           </View>
-        <FlatList
-          data={todayContainers}
-          keyExtractor={(item) => item.container_id.toString()}
-          renderItem={renderTodayCartons}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{
-            paddingVertical: 8,
-            paddingHorizontal: 16,
-          }}
-        />
+          <FlatList
+            data={todayContainers}
+            keyExtractor={(item) => item.container_id.toString()}
+            renderItem={renderTodayCartons}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{
+              paddingVertical: 8,
+              paddingHorizontal: 16,
+            }}
+          />
         </>
       )}
 

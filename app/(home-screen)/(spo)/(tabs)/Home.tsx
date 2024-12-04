@@ -160,7 +160,6 @@ const Home = () => {
     }
   }, [hasFetched, status, dispatch]);
 
-  
   // Auto-scroll banners
   useEffect(() => {
     const interval = setInterval(() => {

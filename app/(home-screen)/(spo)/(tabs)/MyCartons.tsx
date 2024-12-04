@@ -16,34 +16,42 @@ const MyCartonsScreen = () => {
   const [searchText, setSearchText] = useState("");
   const router = useRouter();
 
-  const[cartons, setCartons] = useState<{ container_id: string; created_at: string; going_to: string; consignments: any[] }[]>([])
+  const [cartons, setCartons] = useState<
+    {
+      container_id: string;
+      created_at: string;
+      going_to: string;
+      consignments: any[];
+    }[]
+  >([]);
   const [loading, setLoading] = useState(false);
   useEffect(() => {
     const fetchCartons = async () => {
       setLoading(true);
       try {
         const response = await api.get("/employee/get_containers/");
-        if(response.status === 200){
-          setCartons(response?.data)
+        if (response.status === 200) {
+          setCartons(response?.data);
           setFilteredCartons(response.data);
         }
       } catch (error) {
-        console.log("Error while fetching cartons",error)
+        console.log("Error while fetching cartons", error);
+      } finally {
+        setLoading(false);
       }
-      finally{
-        setLoading(false)
-      }
-    }
-    fetchCartons()
-    
-  }
+    };
+    fetchCartons();
+  }, []);
 
-  ,[])
- 
-
-  
-
-  const [filteredCartons, setFilteredCartons] = useState<{ container_id: string; created_at: string; going_to: string; consignments: any[] }[]>(cartons);
+  const [filteredCartons, setFilteredCartons] =
+    useState<
+      {
+        container_id: string;
+        created_at: string;
+        going_to: string;
+        consignments: any[];
+      }[]
+    >(cartons);
 
   const handleSearch = (text) => {
     setSearchText(text);
@@ -51,39 +59,43 @@ const MyCartonsScreen = () => {
       setFilteredCartons(cartons);
     } else {
       const filtered = cartons.filter((carton) =>
-        carton.going_to.toLowerCase().includes(text.toLowerCase())
+        carton.going_to.toLowerCase().includes(text.toLowerCase()),
       );
       setFilteredCartons(filtered);
     }
   };
 
-  const handleDetails = (container_id:string) => () => {
+  const handleDetails = (container_id: string) => () => {
     router.push({
       pathname: "/(services)/(create-carton)/Next",
       params: {
-        container_id : JSON.stringify(container_id)
+        container_id: JSON.stringify(container_id),
       },
     });
-  }
+  };
 
-
-  const renderCarton = ({ item} ) => (
-    <TouchableOpacity onPress={handleDetails(item.container_id)} className="flex bg-white p-4 rounded-lg shadow-md my-2  flex-row gap-6">
-      <Image 
+  const renderCarton = ({ item }) => (
+    <TouchableOpacity
+      onPress={handleDetails(item.container_id)}
+      className="flex bg-white p-4 rounded-lg shadow-md my-2  flex-row gap-6"
+    >
+      <Image
         source={images.carton}
         className="w-20 h-20 rounded-md justify-center items-center my-auto"
       />
-    <View className=" ">
-      <Text className="text-lg font-semibold text-[#333]">
-        Container ID: {item.container_id}
-      </Text>
-      <Text className="text-sm text-[#777]">
-        Created At: {new Date(item.created_at).toLocaleString()}
-      </Text>
-      <Text className="text-sm text-[#777]">Going To: {item.going_to}</Text>
-      
-      <Text className="text-sm text-[#777] mb-4">Total Consignments : {item.consignments.length}</Text>
-    </View>
+      <View className=" ">
+        <Text className="text-lg font-semibold text-[#333]">
+          Container ID: {item.container_id}
+        </Text>
+        <Text className="text-sm text-[#777]">
+          Created At: {new Date(item.created_at).toLocaleString()}
+        </Text>
+        <Text className="text-sm text-[#777]">Going To: {item.going_to}</Text>
+
+        <Text className="text-sm text-[#777] mb-4">
+          Total Consignments : {item.consignments.length}
+        </Text>
+      </View>
     </TouchableOpacity>
   );
 
@@ -104,16 +116,16 @@ const MyCartonsScreen = () => {
         >
           <Ionicons name="arrow-back-outline" size={26} color="#333" />
         </TouchableOpacity>
-        <Text
-          className="text-xl font-semibold ml-4"
-         
-        >
-           Cartons List
-        </Text>
+        <Text className="text-xl font-semibold ml-4">Cartons List</Text>
       </View>
       {/* Search Bar */}
       <View className="bg-white px-3 py-2 rounded-md shadow-md mb-6 mt-7 gap-2 flex-row items-center">
-      <Ionicons name="search-outline" size={22} className="mb-1" color="#999" />
+        <Ionicons
+          name="search-outline"
+          size={22}
+          className="mb-1"
+          color="#999"
+        />
         <TextInput
           className="flex-1 text-base text-[#333]"
           placeholder="Search by destination..."
@@ -122,7 +134,6 @@ const MyCartonsScreen = () => {
           onChangeText={handleSearch}
         />
       </View>
-
 
       {/* Cartons List */}
       <FlatList

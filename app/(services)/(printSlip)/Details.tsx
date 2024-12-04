@@ -62,8 +62,6 @@ const Details = () => {
     }
   })();
 
-  
-
   useEffect(() => {
     if (qrLink === null) {
       setQrCode(null);
@@ -77,13 +75,12 @@ const Details = () => {
   const handleGenerateQR = async () => {
     setLoadingQR(true);
     try {
-      
       const response = await api.post("/employee/generate_qr/", {
-        "consignment_id": order?.consignment_id,
+        consignment_id: order?.consignment_id,
       });
       if (response.status === 200) {
         console.log("QR Code Generated");
-        
+
         setQrCode(response?.data.urls.qr_code_url);
         setQrCodeGenerated(true);
       } else {

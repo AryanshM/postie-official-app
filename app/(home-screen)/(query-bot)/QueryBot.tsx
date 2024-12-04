@@ -1,4 +1,10 @@
-import { View, Text, TouchableOpacity, TextInput, ScrollView } from "react-native";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  TextInput,
+  ScrollView,
+} from "react-native";
 import React, { useState } from "react";
 import { useRouter } from "expo-router";
 import { useFonts } from "expo-font";
@@ -28,47 +34,57 @@ const QueryBot = () => {
         ...prevMessages,
         { message: query, role: "human" },
       ]);
-  
+
       setQuery(""); // Clear the input field
-  
+
       try {
-        console.log("Sending query:", query);  // Debugging line
-  
+        console.log("Sending query:", query); // Debugging line
+
         // Send the query in the expected format
-        const response = await fetch("https://api-query-bot.onrender.com/query", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
+        const response = await fetch(
+          "https://api-query-bot.onrender.com/query",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ question: query }), // Send query as "question"
           },
-          body: JSON.stringify({ question: query }),  // Send query as "question"
-        });
-  
+        );
+
         // Parse the response body as JSON
         const data = await response.json();
-  
+
         // Check if the response was successful
         if (response.ok) {
           // Assuming the response contains an 'answer' field with the bot's reply
           setMessages((prevMessages) => [
             ...prevMessages,
-            { message: data.answer, role: "bot" },  // Use 'answer' field from the response
+            { message: data.answer, role: "bot" }, // Use 'answer' field from the response
           ]);
         } else {
           setMessages((prevMessages) => [
             ...prevMessages,
-            { message: "Sorry, I am only designed to process Indian Posts related query.", role: "bot" },
+            {
+              message:
+                "Sorry, I am only designed to process Indian Posts related query.",
+              role: "bot",
+            },
           ]);
         }
       } catch (error) {
         console.error("Error fetching bot response:", error);
         setMessages((prevMessages) => [
           ...prevMessages,
-          { message: "Something went wrong. Please try again later.", role: "bot" },
+          {
+            message: "Something went wrong. Please try again later.",
+            role: "bot",
+          },
         ]);
       }
     }
   };
-  
+
   // Show loading text until fonts are loaded
   if (!fontsLoaded) {
     return <Text>Loading fonts...</Text>;
@@ -76,9 +92,7 @@ const QueryBot = () => {
 
   return (
     <View style={{ flex: 1, padding: 16 }}>
-      <View>
-
-      </View>
+      <View></View>
       {/* Chat Messages */}
       <ScrollView style={{ flex: 1, marginBottom: 16 }}>
         {messages.map((item, index) => (
@@ -116,7 +130,7 @@ const QueryBot = () => {
             paddingHorizontal: 12,
             paddingVertical: 6,
             marginRight: 8,
-            backgroundColor:"white"
+            backgroundColor: "white",
           }}
         >
           <TextInput

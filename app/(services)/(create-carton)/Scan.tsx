@@ -169,17 +169,13 @@ export default function Scan() {
         >
           <Ionicons name="arrow-back-outline" size={26} color="#333" />
         </TouchableOpacity>
-        <Text className="text-xl font-semibold ml-4">Consiginment Scan</Text>
+        <Text className="text-xl font-semibold ml-4">Consignment Scan</Text>
         {/* Next Button */}
         <View style={{ position: "absolute", right: 20 }} className="shadow-lg">
-          <TouchableOpacity
-            onPress={() => {
-              handleNext();
-            }}
-          >
-            <View className="">
+          <TouchableOpacity onPress={handleNext}>
+            <View>
               <Text className="text-primaryColor font-semiBold text-xl">
-                {loadingNext?"Loading..":"Next"}
+                {loadingNext ? "Loading.." : "Next"}
               </Text>
             </View>
           </TouchableOpacity>
@@ -191,9 +187,7 @@ export default function Scan() {
         className="bg-gray-50 flex-1 px-4 py-6"
       >
         {/* Camera */}
-        <Text className="text-xl font-bold text-gray-800 mb-4">
-          Scan QR Code
-        </Text>
+        <Text className="text-xl font-bold text-gray-800 mb-4">Scan QR Code</Text>
         <CameraView
           style={{
             height: 300,
@@ -223,91 +217,32 @@ export default function Scan() {
           <Text className="text-xl font-bold text-gray-800 mb-4 text-center">
             Consignment Details
           </Text>
-          {consignmentDetails?.length > 0 ? (
-  consignmentDetails.map((consignment, index) => (
-    <View
-  key={index}
-  className="bg-white flex flex-row justify-between items-center rounded-lg p-4 mb-3 shadow-md"
->
-  <View className="flex-1">
-    <Text className="text-gray-950 font-bold">
-      Consignment ID: {consignment.consignment_id}
-    </Text>
-    <Text className="text-gray-500">Type: {consignment.type}</Text>
-    <Text className="text-gray-500">Service: {consignment.service}</Text>
-  </View>
-  <TouchableOpacity
-    className="bg-primaryColor px-5 py-3 rounded-md"
-    onPress={() => {
-      handleDelete(Number(consignment.consignment_id));
-    }}
-  >
-    <Text className="text-white font-semibold text-base">Delete</Text>
-  </TouchableOpacity>
-</View>
-
-      <ScrollView>
-        <Text>Scanned QR List:</Text>
-        {qrResponses.length > 0 ? (
-          qrResponses
-            .slice()
-            .reverse()
-            .map((qr, index) => (
+          {consignmentDetails.length > 0 ? (
+            consignmentDetails.map((consignment, index) => (
               <View
-                className=""
-                style={{
-                  borderWidth: 1,
-                  borderColor: "black",
-                  margin: 2,
-                  padding: 20,
-                  backgroundColor: "white",
-                  marginHorizontal: 20,
-                  borderRadius: 20,
-                }}
+                key={index}
+                className="bg-white flex flex-row justify-between items-center rounded-lg p-4 mb-3 shadow-md"
               >
-                <Text style={{ fontFamily: "PoppinsRegular" }} key={index}>
-                  {index + 1} : {qr}
-                </Text>
+                <View className="flex-1">
+                  <Text className="text-gray-950 font-bold">
+                    Consignment ID: {consignment.consignment_id}
+                  </Text>
+                  <Text className="text-gray-500">Type: {consignment.type}</Text>
+                  <Text className="text-gray-500">Service: {consignment.service}</Text>
+                </View>
+                <TouchableOpacity
+                  className="bg-primaryColor px-5 py-3 rounded-md"
+                  onPress={() => handleDelete(Number(consignment.consignment_id))}
+                >
+                  <Text className="text-white font-semibold text-base">Delete</Text>
+                </TouchableOpacity>
               </View>
             ))
-        ) : (
-          <Text>No QR codes scanned yet.</Text>
-        )}
-        <View
-          style={{
-            height: 30,
-          }}
-        ></View>
+          ) : (
+            <Text className="text-gray-500 text-center">No consignments scanned yet.</Text>
+          )}
+        </View>
       </ScrollView>
-      <View
-        style={{
-          position: "absolute",
-          right: 20,
-          bottom: 20,
-        }}
-      >
-        <TouchableOpacity
-          onPress={() => {
-            router.replace("/(services)/(create-carton)/Next");
-          }}
-        >
-          <View
-            style={{
-              width: 120,
-              height: 50,
-              borderRadius: 15,
-            }}
-            className="bg-[#CD3431] items-center justify-center"
-          >
-            <Text
-              style={{ color: "white", fontFamily: "PoppinsBold" }}
-              className="text-xl text-center"
-            >
-              Next
-            </Text>
-          </View>
-        </TouchableOpacity>
-      </View>
-    </ScrollView>
+    </View>
   );
 }

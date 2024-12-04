@@ -225,6 +225,6 @@ export default function Scan() {
           }}
         ></View>
       </ScrollView>
-      </ScrollView>
+    </ScrollView>
   );
 }

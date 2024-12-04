@@ -57,6 +57,6 @@ const images = {
   printSlip3,
   printSlip1,
   carton,
-  cartonAnimation
+  cartonAnimation,
 };
 export default images;

@@ -1,5 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, Image, ScrollView, TouchableOpacity, Alert, ActivityIndicator } from "react-native";
+import {
+  View,
+  Text,
+  Image,
+  ScrollView,
+  TouchableOpacity,
+  Alert,
+  ActivityIndicator,
+} from "react-native";
 import * as Print from "expo-print";
 import { useLocalSearchParams } from "expo-router";
 import api from "@/hooks/api/retrievToken";
@@ -9,7 +17,7 @@ const Next = () => {
   const val = useLocalSearchParams();
   const cartonId = JSON.parse(val.container_id as string);
   const [loading, setLoading] = useState(false);
-  const [data1, setData] = useState<any>(null); 
+  const [data1, setData] = useState<any>(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -24,7 +32,10 @@ const Next = () => {
         }
       } catch (error: any) {
         Alert.alert("Error", "Error while fetching Carton Details");
-        console.log("Error in container detail screen (Next.tsx)", error.message);
+        console.log(
+          "Error in container detail screen (Next.tsx)",
+          error.message,
+        );
       } finally {
         setLoading(false);
       }
@@ -128,7 +139,7 @@ const Next = () => {
                       <div>Type: ${consignment.type}</div>
                       <div>Service: ${consignment.service}</div>
                     </div>
-                  `
+                  `,
                 )
                 .join("")}
             </div>
@@ -167,32 +178,29 @@ const Next = () => {
     <ScrollView className="flex-1 bg-[#F9F9F9] p-4">
       {/* Header */}
       <View className="flex flex-row justify-between">
-      <View className="flex-row items-center my-6">
-        <TouchableOpacity
-          onPress={() => router.replace("/(home-screen)/(spo)/(tabs)/Home")}
-          className="p-2 bg-[#ECECEC] rounded-full"
-        >
-          <Ionicons name="arrow-back-outline" size={26} color="#333" />
-        </TouchableOpacity>
-        <Text
-          className="text-xl font-semibold ml-4"
-         
-        >
-          Carton Detail
-        </Text>
-      </View>
+        <View className="flex-row items-center my-6">
+          <TouchableOpacity
+            onPress={() => router.replace("/(home-screen)/(spo)/(tabs)/Home")}
+            className="p-2 bg-[#ECECEC] rounded-full"
+          >
+            <Ionicons name="arrow-back-outline" size={26} color="#333" />
+          </TouchableOpacity>
+          <Text className="text-xl font-semibold ml-4">Carton Detail</Text>
+        </View>
 
-      
-      <TouchableOpacity onPress={printDocument} className="my-6 py-3 px-6 bg-primaryColor rounded-md shadow-lg">
+        <TouchableOpacity
+          onPress={printDocument}
+          className="my-6 py-3 px-6 bg-primaryColor rounded-md shadow-lg"
+        >
           <Text className="text-screenBackgroundColor">Print</Text>
         </TouchableOpacity>
-      
       </View>
-      
+
       <View className="bg-white p-6 rounded-lg shadow-md mb-6">
         <View className="flex flex-row justify-between">
-        <Text className="text-2xl flex-1 font-bold text-[#333] mb-2">Container Details</Text>
-        
+          <Text className="text-2xl flex-1 font-bold text-[#333] mb-2">
+            Container Details
+          </Text>
         </View>
         <Text className="text-sm text-[#777] mb-1">
           Container ID: {data1.container_id}
@@ -226,7 +234,9 @@ const Next = () => {
 
       {/* Consignments List */}
       <View className="bg-white p-6 rounded-lg shadow-md">
-        <Text className="text-lg font-semibold text-[#333] mb-4">Consignments</Text>
+        <Text className="text-lg font-semibold text-[#333] mb-4">
+          Consignments
+        </Text>
         {data1.consignments.map((consignment: any) => (
           <View
             key={consignment.consignment_id}
@@ -235,8 +245,12 @@ const Next = () => {
             <Text className="text-sm font-semibold text-[#333] mb-1">
               Consignment ID: {consignment.consignment_id}
             </Text>
-            <Text className="text-sm text-[#777]">Type: {consignment.type}</Text>
-            <Text className="text-sm text-[#777]">Service: {consignment.service}</Text>
+            <Text className="text-sm text-[#777]">
+              Type: {consignment.type}
+            </Text>
+            <Text className="text-sm text-[#777]">
+              Service: {consignment.service}
+            </Text>
           </View>
         ))}
       </View>
