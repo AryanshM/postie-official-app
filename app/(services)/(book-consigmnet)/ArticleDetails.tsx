@@ -12,7 +12,7 @@ import DropDownPicker from "react-native-dropdown-picker";
 import { useRouter } from "expo-router";
 import MovingButton from "@/components/MovingButton";
 import { useDispatch } from "react-redux";
-import { setarticleDetails } from "@/redux/slices/consignmentSlice"; 
+import { setarticleDetails } from "@/redux/slices/consignmentSlice";
 
 export default function ArticleDetails() {
   const dispatch = useDispatch();
@@ -60,7 +60,7 @@ export default function ArticleDetails() {
       alert("Please fill in all required details.");
       return;
     }
-  
+
     dispatch(setarticleDetails(articleDetails));
     router.push("/(services)/(book-consigmnet)/AddressDetails");
   };
@@ -119,7 +119,6 @@ export default function ArticleDetails() {
             }}
             placeholderStyle={{
               color: "#C4bfb6",
-            
             }}
           />
         </View>
@@ -161,7 +160,6 @@ export default function ArticleDetails() {
             }}
             placeholderStyle={{
               color: "#C4bfb6",
-             
             }}
           />
         </View>

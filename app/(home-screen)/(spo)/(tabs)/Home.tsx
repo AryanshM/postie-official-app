@@ -92,8 +92,6 @@ const Home = () => {
     router.push("/(services)/(complaints)/ComplaintStatus");
   };
 
- 
-
   const handlePrintSlip = () => {
     router.push("/(services)/(printSlip)/PrintSlip");
   };
@@ -230,7 +228,9 @@ const Home = () => {
                 className="text-white "
                 style={{ fontSize: isTablet ? 15 : 12 }}
               >
-                {data?.city_district}{" "}{data?.state}{"-"}{String(data?.pincode)}
+                {data?.city_district} {data?.state}
+                {"-"}
+                {String(data?.pincode)}
               </Text>
             </View>
           </View>
@@ -240,8 +240,6 @@ const Home = () => {
             <Ionicons name="notifications-outline" size={24} color="#FFF8F2" />
           </View>
         </View>
-
-        
       </View>
 
       {/* Main Content Section */}
@@ -265,7 +263,7 @@ const Home = () => {
                   key={index}
                   style={{
                     width: width,
-                    
+
                     justifyContent: "center",
                     alignItems: "center",
                   }}

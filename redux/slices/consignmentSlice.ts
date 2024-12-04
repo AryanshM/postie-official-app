@@ -1,11 +1,11 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 interface ConsignmentState {
   senderDetails: object | null;
   receiverDetails: object | null;
   articleDetails: object | null;
   fareDetails: object | null;
-  pickupDetails:object|null;
+  pickupDetails: object | null;
 }
 
 const initialState: ConsignmentState = {
@@ -13,11 +13,11 @@ const initialState: ConsignmentState = {
   receiverDetails: null,
   articleDetails: null,
   fareDetails: null,
-  pickupDetails:null,
+  pickupDetails: null,
 };
 
 const consignmentSlice = createSlice({
-  name: 'consignment',
+  name: "consignment",
   initialState,
   reducers: {
     setsenderDetails: (state, action: PayloadAction<object | null>) => {
@@ -33,15 +33,15 @@ const consignmentSlice = createSlice({
       state.fareDetails = action.payload;
     },
     setpickupDetails: (state, action: PayloadAction<object | null>) => {
-        state.pickupDetails = action.payload;
-      },
+      state.pickupDetails = action.payload;
+    },
 
     clearDetails: (state) => {
       state.senderDetails = null;
       state.receiverDetails = null;
       state.articleDetails = null;
       state.fareDetails = null;
-      state.pickupDetails=null;
+      state.pickupDetails = null;
     },
   },
 });

@@ -94,7 +94,7 @@ const PrintSlip = () => {
           pagingEnabled
           onScroll={Animated.event(
             [{ nativeEvent: { contentOffset: { x: scrollX } } }],
-            { useNativeDriver: false, listener: handleScroll }
+            { useNativeDriver: false, listener: handleScroll },
           )}
           scrollEventThrottle={16}
           showsHorizontalScrollIndicator={false}
@@ -119,8 +119,6 @@ const PrintSlip = () => {
             </View>
           ))}
         </ScrollView>
-
-       
       </View>
 
       {/* Header Text */}

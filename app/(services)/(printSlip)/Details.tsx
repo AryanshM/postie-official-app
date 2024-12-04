@@ -18,7 +18,7 @@ import api from "@/hooks/api/retrievToken";
 
 const Details = () => {
   const [editMode, setEditMode] = useState<"sender" | "receiver" | null>(
-    "sender"
+    "sender",
   );
   const [qrCodeGenerated, setQrCodeGenerated] = useState(false);
   const [editables, setEditables] = useState(false);
@@ -183,12 +183,18 @@ const Details = () => {
           <TouchableOpacity
             onPress={() => setEditMode("sender")}
             className={`py-3 px-6 rounded-lg  ${
-              editMode === "sender" ? " border-b text-red-600 border-b-red-600" : " "
+              editMode === "sender"
+                ? " border-b text-red-600 border-b-red-600"
+                : " "
             }`}
           >
-            <Text className={` font-semibold ${
-              editMode === "sender" ? "  text-red-500 " : "text-gray-900"
-            }`}>Sender Details</Text>
+            <Text
+              className={` font-semibold ${
+                editMode === "sender" ? "  text-red-500 " : "text-gray-900"
+              }`}
+            >
+              Sender Details
+            </Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => setEditMode("receiver")}
@@ -196,9 +202,13 @@ const Details = () => {
               editMode === "receiver" ? " border-b  border-b-red-600" : ""
             }`}
           >
-            <Text className={` font-semibold ${
-              editMode === "receiver" ? "  text-red-500 " : "text-gray-900"
-            }`}>Receiver Details</Text>
+            <Text
+              className={` font-semibold ${
+                editMode === "receiver" ? "  text-red-500 " : "text-gray-900"
+              }`}
+            >
+              Receiver Details
+            </Text>
           </TouchableOpacity>
         </View>
 

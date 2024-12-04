@@ -82,8 +82,23 @@ const Create = () => {
       <Headers heading="Create Carton" back={() => router.back()} />
 
       {/* Search Bar */}
-      <View className="bg-white px-3 py-1 rounded-md shadow-md mb-6 mt-7 gap-2 flex-row items-center">
-        <Ionicons name="search-outline" size={22} className="mb-1" color="#999" />
+      <View
+        className="flex-row gap-1 items-center mt-6 px-4 py-1 mb-6"
+        style={{
+          backgroundColor: "#FFF",
+          borderRadius: 15,
+          shadowColor: "#000",
+          shadowOpacity: 0.1,
+          shadowRadius: 5,
+          elevation: 4,
+        }}
+      >
+        <Ionicons
+          name="search-outline"
+          size={22}
+          className="mb-1"
+          color="#999"
+        />
         <TextInput
           className="flex-1 text-base text-[#333]"
           placeholder="Search cartons by ID"

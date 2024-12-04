@@ -1,32 +1,30 @@
 import { View, Text, Image, TextInput, ImageBackground } from "react-native";
 import React, { useEffect } from "react";
 import { useRouter } from "expo-router";
-import {jwtDecode} from "jwt-decode";
-import * as SecureStore from "expo-secure-store"
+import { jwtDecode } from "jwt-decode";
+import * as SecureStore from "expo-secure-store";
 import images from "@/constants/images";
 import axios from "axios";
 const Index = () => {
   const router = useRouter();
-  const [loading , setLoading] = React.useState(false);
+  const [loading, setLoading] = React.useState(false);
 
   interface DecodedToken {
     exp: number;
   }
   //Is Token expired ->
-  const isTokenExpired = (token:string):  boolean =>{
+  const isTokenExpired = (token: string): boolean => {
     try {
       const decoded = jwtDecode<DecodedToken>(token);
       const now = Math.floor(Date.now() / 1000);
       if (decoded.exp < now) {
         return true;
-      }
-      else return false;
-      
+      } else return false;
     } catch (error) {
-      console.log(error)
-      return true 
+      console.log(error);
+      return true;
     }
-  }
+  };
 
   const checkAccessToken = async () => {
     const accessTok = await SecureStore.getItemAsync("accessToken");
@@ -42,43 +40,43 @@ const Index = () => {
     checkAccessToken();
   }, []);
 
-  const refreshAccessToken = async ()=>{
-    const refreshToken = await SecureStore.getItemAsync("refreshToken")
-    if(refreshToken){
+  const refreshAccessToken = async () => {
+    const refreshToken = await SecureStore.getItemAsync("refreshToken");
+    if (refreshToken) {
       try {
-        const response = await axios.post("https://post.rootski.live/employee/access_byrefresh/",{
-          refresh : refreshToken
-        }) 
+        const response = await axios.post(
+          "https://post.rootski.live/employee/access_byrefresh/",
+          {
+            refresh: refreshToken,
+          },
+        );
         const newAcessToken = response.data.access;
-        console.log("AcessToken at index is ->" , newAcessToken)
-        await SecureStore.setItemAsync("accessToken",newAcessToken)
+        console.log("AcessToken at index is ->", newAcessToken);
+        await SecureStore.setItemAsync("accessToken", newAcessToken);
         return true;
       } catch (error) {
-        console.log("Token refresh failed" , error)
+        console.log("Token refresh failed", error);
         return false;
       }
     }
-  }
+  };
 
-  
   const checkTokens = async () => {
     setLoading(true);
     const refreshToken = await SecureStore.getItemAsync("refreshToken");
     const accessToken = await SecureStore.getItemAsync("accessToken");
     const type = await SecureStore.getItemAsync("type");
     if (accessToken && !isTokenExpired(accessToken) && type === "spo") {
-      router.replace("/(home-screen)/(spo)/(tabs)/Home"); 
+      router.replace("/(home-screen)/(spo)/(tabs)/Home");
     } else if (refreshToken) {
       const refreshed = await refreshAccessToken();
       if (refreshed) {
-        router.replace("/(home-screen)/(spo)/(tabs)/Home"); 
+        router.replace("/(home-screen)/(spo)/(tabs)/Home");
       }
-       
-    } 
-    else {
-      router.replace("/(auth)/Login"); 
+    } else {
+      router.replace("/(auth)/Login");
     }
-   setLoading(false);
+    setLoading(false);
   };
 
   useEffect(() => {
@@ -99,11 +97,5 @@ const Index = () => {
 
   return null;
 };
-
-  
-
-   
-
-
 
 export default Index;

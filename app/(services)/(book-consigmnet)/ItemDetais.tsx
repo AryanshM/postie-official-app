@@ -20,16 +20,16 @@ export default function ItemDetails() {
 
   // Fetch Redux state using useSelector
   const senderDetails = useSelector(
-    (state: any) => state?.consignment?.senderDetails
+    (state: any) => state?.consignment?.senderDetails,
   );
   const receiverDetails = useSelector(
-    (state: any) => state?.consignment?.receiverDetails
+    (state: any) => state?.consignment?.receiverDetails,
   );
   const articleDetails = useSelector(
-    (state: any) => state?.consignment?.articleDetails
+    (state: any) => state?.consignment?.articleDetails,
   );
   const fareDetails = useSelector(
-    (state: any) => state?.consignment?.fareDetails
+    (state: any) => state?.consignment?.fareDetails,
   );
 
   // Special badge for Speed Post

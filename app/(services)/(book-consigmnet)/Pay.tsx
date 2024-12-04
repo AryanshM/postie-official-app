@@ -7,7 +7,12 @@ import {
   Alert,
 } from "react-native";
 import React, { useState } from "react";
-import { MaterialIcons, FontAwesome5, Ionicons, FontAwesome } from "@expo/vector-icons";
+import {
+  MaterialIcons,
+  FontAwesome5,
+  Ionicons,
+  FontAwesome,
+} from "@expo/vector-icons";
 import ProgreessConsigment from "@/components/ProgreessConsigment";
 import { useDispatch, useSelector } from "react-redux";
 import api from "@/hooks/api/retrievToken";
@@ -17,10 +22,18 @@ import { clearDetails } from "@/redux/slices/consignmentSlice";
 export default function Pay() {
   const [selectedPayment, setSelectedPayment] = useState("credit"); // State for selected payment method
   const dispatch = useDispatch();
-  const senderDetails = useSelector((state: any) => state?.consignment?.senderDetails);
-  const receiverDetails = useSelector((state: any) => state?.consignment?.receiverDetails);
-  const articleDetails = useSelector((state: any) => state?.consignment?.articleDetails);
-  const fareDetails = useSelector((state: any) => state?.consignment?.fareDetails);
+  const senderDetails = useSelector(
+    (state: any) => state?.consignment?.senderDetails,
+  );
+  const receiverDetails = useSelector(
+    (state: any) => state?.consignment?.receiverDetails,
+  );
+  const articleDetails = useSelector(
+    (state: any) => state?.consignment?.articleDetails,
+  );
+  const fareDetails = useSelector(
+    (state: any) => state?.consignment?.fareDetails,
+  );
 
   const router = useRouter();
 
@@ -64,10 +77,16 @@ export default function Pay() {
         };
       }
 
-      const response = await api.post("/employee/book_consignment_hpo/", requestBody);
+      const response = await api.post(
+        "/employee/book_consignment_hpo/",
+        requestBody,
+      );
       if (response.status === 200) {
         dispatch(clearDetails());
-        Alert.alert("Payment Successful", "Your payment was completed successfully!");
+        Alert.alert(
+          "Payment Successful",
+          "Your payment was completed successfully!",
+        );
         router.push("/(services)/(book-consigmnet)/Completion");
       } else {
         Alert.alert("Payment Failed", "Please try again later.");
@@ -85,7 +104,9 @@ export default function Pay() {
         currentSteps={5}
         heading="Complete Your Payment"
         subheading="A few steps away from dispatching your parcel!"
-        handleBack={() => router.push("/(services)/(book-consigmnet)/ItemDetais")}
+        handleBack={() =>
+          router.push("/(services)/(book-consigmnet)/ItemDetais")
+        }
       />
 
       {/* Payment Summary */}
@@ -118,11 +139,15 @@ export default function Pay() {
 
       {/* Payment Options */}
       <View className="px-4 mt-4">
-        <Text className="text-lg font-bold text-gray-800 mb-4">Select Payment Method</Text>
+        <Text className="text-lg font-bold text-gray-800 mb-4">
+          Select Payment Method
+        </Text>
         <View className="flex-row justify-between">
           <TouchableOpacity
             className={`flex-1 bg-white border ${
-              selectedPayment === "credit" ? "border-primaryColor" : "border-gray-200"
+              selectedPayment === "credit"
+                ? "border-primaryColor"
+                : "border-gray-200"
             } rounded-lg shadow-md p-4 items-center mx-1`}
             onPress={() => setSelectedPayment("credit")}
           >
@@ -132,18 +157,22 @@ export default function Pay() {
 
           <TouchableOpacity
             className={`flex-1 bg-white border ${
-              selectedPayment === "upi" ? "border-primaryColor" : "border-gray-200"
+              selectedPayment === "upi"
+                ? "border-primaryColor"
+                : "border-gray-200"
             } rounded-lg shadow-md p-4 items-center mx-1`}
             onPress={() => setSelectedPayment("upi")}
           >
             <FontAwesome name="rupee" size={24} color="#FF5722" />
-            
+
             <Text className="mt-2 text-gray-700 font-medium">UPI</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             className={`flex-1 bg-white border ${
-              selectedPayment === "cash" ? "border-primaryColor" : "border-gray-200"
+              selectedPayment === "cash"
+                ? "border-primaryColor"
+                : "border-gray-200"
             } rounded-lg shadow-md p-4 items-center mx-1`}
             onPress={() => setSelectedPayment("cash")}
           >
@@ -169,7 +198,9 @@ export default function Pay() {
       <View className="bg-gray-50 py-4 items-center">
         <Text className="text-sm text-gray-500 text-center px-4">
           By proceeding, you agree to our{" "}
-          <Text className="text-primaryColor font-medium">Terms of Service</Text>{" "}
+          <Text className="text-primaryColor font-medium">
+            Terms of Service
+          </Text>{" "}
           and{" "}
           <Text className="text-primaryColor font-medium">Privacy Policy</Text>.
         </Text>

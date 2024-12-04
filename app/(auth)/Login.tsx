@@ -30,9 +30,8 @@ const Index = () => {
         password: password,
       });
 
-    
       if (response.status === 200) {
-        const { access, refresh,type } = response.data;
+        const { access, refresh, type } = response.data;
 
         console.log("Access:", access);
         console.log("Refresh:", refresh);
@@ -40,8 +39,8 @@ const Index = () => {
         await SecureStore.setItemAsync("accessToken", access);
         await SecureStore.setItemAsync("refreshToken", refresh);
         await SecureStore.setItemAsync("type", type);
-        if(type === "spo"){
-          router.replace("/(home-screen)/(spo)/(tabs)/Home")
+        if (type === "spo") {
+          router.replace("/(home-screen)/(spo)/(tabs)/Home");
         }
       } else {
         Alert.alert("Error", "Something went wrong");
@@ -54,8 +53,6 @@ const Index = () => {
       setLoading(false);
     }
   };
-
-
 
   return (
     <View className="flex-1 bg-[#FFF8F2] justify-center items-center p-4">

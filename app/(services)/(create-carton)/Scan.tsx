@@ -16,6 +16,9 @@ import { useRouter } from "expo-router";
 import api from "@/hooks/api/retrievToken";
 import { useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import { useFonts } from "expo-font";
+import CartonCard from "@/components/CartonCard";
+
 export default function Scan() {
   const router = useRouter();
   const [permission, requestPermission] = useCameraPermissions();
@@ -243,13 +246,68 @@ export default function Scan() {
   </TouchableOpacity>
 </View>
 
-  ))
-) : (
-  <Text className="text-gray-500">No consignments scanned yet.</Text>
-)}
-
-        </View>
+      <ScrollView>
+        <Text>Scanned QR List:</Text>
+        {qrResponses.length > 0 ? (
+          qrResponses
+            .slice()
+            .reverse()
+            .map((qr, index) => (
+              <View
+                className=""
+                style={{
+                  borderWidth: 1,
+                  borderColor: "black",
+                  margin: 2,
+                  padding: 20,
+                  backgroundColor: "white",
+                  marginHorizontal: 20,
+                  borderRadius: 20,
+                }}
+              >
+                <Text style={{ fontFamily: "PoppinsRegular" }} key={index}>
+                  {index + 1} : {qr}
+                </Text>
+              </View>
+            ))
+        ) : (
+          <Text>No QR codes scanned yet.</Text>
+        )}
+        <View
+          style={{
+            height: 30,
+          }}
+        ></View>
       </ScrollView>
-    </View>
+      <View
+        style={{
+          position: "absolute",
+          right: 20,
+          bottom: 20,
+        }}
+      >
+        <TouchableOpacity
+          onPress={() => {
+            router.replace("/(services)/(create-carton)/Next");
+          }}
+        >
+          <View
+            style={{
+              width: 120,
+              height: 50,
+              borderRadius: 15,
+            }}
+            className="bg-[#CD3431] items-center justify-center"
+          >
+            <Text
+              style={{ color: "white", fontFamily: "PoppinsBold" }}
+              className="text-xl text-center"
+            >
+              Next
+            </Text>
+          </View>
+        </TouchableOpacity>
+      </View>
+    </ScrollView>
   );
 }
