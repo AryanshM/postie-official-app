@@ -18,6 +18,7 @@ module.exports = {
         shadowColor: "#fcf8f6",
         screenBackgroundColor: "#F5F5F5",
         headingColor: "#333",
+        placeHolderColor:""
       },
       fontFamily: {
         roboto: ['Roboto_400Regular', 'sans-serif'],

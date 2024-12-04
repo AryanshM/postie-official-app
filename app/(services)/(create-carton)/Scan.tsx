@@ -78,7 +78,7 @@ export default function Scan() {
       }
     } catch (error: any) {
       console.log("Error in uploading consignment details:", error);
-        console.error("Error Response:", error.response);
+        console.error("Error Response:", error.response.data.error);
         Alert.alert("Error", `Request failed with status: ${error.response.status} - ${error.response.data.message || error.response.data}`);
       
     } finally {
