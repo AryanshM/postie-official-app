@@ -11,11 +11,11 @@ export default function ItemDetails() {
   const router = useRouter();
 
   const moveToBack = () => {
-    router.push("/(home-screen)/(spo)/(services)/(book-consigmnet)/ReceiverDetails");
+    router.push("/(home-screen)/(ich)/(services)/(book-consigmnet)/ReceiverDetails");
   };
 
   const moveToNext = () => {
-    router.push("/(home-screen)/(spo)/(services)/(book-consigmnet)/Pay");
+    router.push("/(home-screen)/(ich)/(services)/(book-consigmnet)/Pay");
   };
 
   // Fetch Redux state using useSelector

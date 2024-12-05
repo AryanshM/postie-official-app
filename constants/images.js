@@ -29,6 +29,9 @@ import printSlip1 from "../assets/images/printSlip1.png";
 import carton from "../assets/images/container.png";
 import cartonAnimation from "../assets/images/cartoonAnimation.json";
 import sortPost from "../assets/images/sortPost.png";
+import hpo_printSlip1 from "../assets/images/hpo_printSlip1.png";
+import hpo_printSlip2 from "../assets/images/hpo_printSlip2.png";
+import hpo_printSlip3 from "../assets/images/hpo_printSlip3.png";
 const images = {
   delivery,
   splash,
@@ -59,6 +62,9 @@ const images = {
   printSlip1,
   carton,
   cartonAnimation,
-  sortPost
+  sortPost,
+  hpo_printSlip1,
+  hpo_printSlip2,
+  hpo_printSlip3,
 };
 export default images;

@@ -16,6 +16,7 @@ import * as SecureStore from "expo-secure-store";
 import { useSelector } from "react-redux";
 import { resetUserData } from "@/redux/slices/userDataSlice";
 import { useDispatch } from "react-redux";
+import { Ionicons } from "@expo/vector-icons";
 
 const width = Dimensions.get("window").width;
 
@@ -195,6 +196,15 @@ export default function Profile() {
               />
             </View>
           )}
+
+          <View className="flex items-center justify-center mt-6">
+            <Text className="text-gray-700 text-sm py-4  font-medium">
+              Made with{"  "}
+              <Text className="font-bold text-red-700">❤</Text>
+              {""} by {""}
+              <Text className="font-bold text-primaryColor">Indian</Text>
+            </Text>
+          </View>
         </View>
 
         {/* Confirmation Modal */}

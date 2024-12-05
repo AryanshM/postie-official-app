@@ -95,7 +95,7 @@ export default function Scan() {
   if (!permission) {
     return (
       <View className="flex-1 items-center justify-center bg-screenBackgroundColor">
-        <Headers heading="Check-In Cartons" back={() => router.replace("/(home-screen)/(spo)/(services)/(check-out)/CheckOutHPO")} />
+        <Headers heading="Check-In Cartons" back={() => router.replace("/(home-screen)/(ich)/(services)/(check-out)/CheckOutHPO")} />
         <Text className="text-2xl font-bold text-primaryColor mb-4">Cartons</Text>
         <Text className="text-gray-600 text-center mb-6">
           Camera access is required to scan QR codes.
@@ -131,7 +131,7 @@ export default function Scan() {
     <View className="flex-1 bg-screenBackgroundColor px-4">
       <Headers
         heading="Check-In Cartons"
-        back={() => router.replace("/(home-screen)/(spo)/(tabs)/Home")}
+        back={() => router.replace("/(home-screen)/(ich)/(tabs)/Home")}
       />
 
       <ScrollView

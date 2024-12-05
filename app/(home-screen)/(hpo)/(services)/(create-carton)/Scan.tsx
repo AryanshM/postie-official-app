@@ -214,7 +214,7 @@ export default function Scan() {
       {/* Header */}
       <View className="flex-row items-center mt-6">
         <TouchableOpacity
-          onPress={() => router.replace("/(home-screen)/(po)/(services)/(create-carton)/Create")}
+          onPress={() => router.replace("/(home-screen)/(hpo)/(services)/(create-carton)/Create")}
           className="p-2 bg-[#ECECEC] rounded-full"
         >
           <Ionicons name="arrow-back-outline" size={26} color="#333" />

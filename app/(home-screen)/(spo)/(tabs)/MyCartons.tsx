@@ -68,7 +68,7 @@ const MyCartonsScreen = () => {
 
   const handleDetails = (container_id: string) => () => {
     router.push({
-      pathname: "/(services)/(create-carton)/Next",
+      pathname: "/(home-screen)/(spo)/(services)/(create-carton)/Next",
       params: {
         container_id: JSON.stringify(container_id),
       },
