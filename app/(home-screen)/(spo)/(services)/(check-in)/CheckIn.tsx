@@ -120,7 +120,7 @@ const CheckIn = () => {
         </View>
         <TouchableOpacity
         onPress={() => {
-          router.replace("/(services)/(check-out)/ScanHPO");
+          router.replace("/(home-screen)/(spo)/(services)/(check-in)/Scan");
         }}
         className="absolute bottom-10 left-6 right-6 bg-[#CD3431] py-4 rounded-lg"
         style={{

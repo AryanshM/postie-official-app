@@ -42,7 +42,7 @@ const PrintSlip = () => {
       if (response.status === 200) {
         setConsignmentID("");
         router.push({
-          pathname: "/(services)/(printSlip)/Details",
+          pathname: "/(home-screen)/(spo)/(services)/(printSlip)/Details",
           params: {
             ...response.data,
             qrCode: JSON.stringify(response.data.qr_url),

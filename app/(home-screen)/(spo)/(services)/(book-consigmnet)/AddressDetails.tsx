@@ -40,7 +40,7 @@ export default function AddressDetails() {
   const router = useRouter();
 
   const moveToBack = () => {
-    router.push("/(services)/(book-consigmnet)/ArticleDetails");
+    router.push("/(home-screen)/(spo)/(services)/(book-consigmnet)/ArticleDetails");
   };
 
   const moveToNext = () => {
