@@ -40,7 +40,7 @@ export default function AddressDetails() {
   const router = useRouter();
 
   const moveToBack = () => {
-    router.push("/(home-screen)/(spo)/(services)/(book-consigmnet)/ArticleDetails");
+    router.push("/(home-screen)/(nsh)/(services)/(book-consigmnet)/ArticleDetails");
   };
 
   const moveToNext = () => {
@@ -59,7 +59,7 @@ export default function AddressDetails() {
       return;
     }
     dispatch(setsenderDetails(addressDetails));
-    router.push("/(home-screen)/(spo)/(services)/(book-consigmnet)/ReceiverDetails");
+    router.push("/(home-screen)/(nsh)/(services)/(book-consigmnet)/ReceiverDetails");
   };
 
   const handlePincodeChange = async (text: string) => {

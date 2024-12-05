@@ -44,7 +44,7 @@ export default function ArticleDetails() {
   ]);
 
   let moveToBack = () => {
-    router.push("/(home-screen)/(spo)/(tabs)/Home");
+    router.push("/(home-screen)/(nsh)/(tabs)/Home");
   };
 
   const moveToNext = () => {
@@ -62,7 +62,7 @@ export default function ArticleDetails() {
     }
 
     dispatch(setarticleDetails(articleDetails));
-    router.push("/(home-screen)/(spo)/(services)/(book-consigmnet)/AddressDetails");
+    router.push("/(home-screen)/(nsh)/(services)/(book-consigmnet)/AddressDetails");
   };
 
   return (

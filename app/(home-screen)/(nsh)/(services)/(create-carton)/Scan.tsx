@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -40,6 +40,27 @@ export default function Scan() {
   const cartonId = JSON.parse(data?.CartonId as string);
   const [loadingNext , setNextLoading] = useState(false)
 
+  useEffect(() => {
+    const fetchConsignmentDetails = async () => {
+      try {
+        const response = await api.post("/employee/get_container_details/", {
+          container_id: Number(cartonId),
+        });
+
+        if (response.status === 200) {
+          setConsignmentDetails(response.data.consignments || []);
+        } else {
+          Alert.alert("Error", "Failed to fetch consignment data.");
+        }
+      } catch (error: any) {
+        console.error("Error in fetching consignment details:", error.response);
+        Alert.alert("Error", `Request failed with status: ${error.response.status} - ${error.response.data.message || error.response.data}`);
+      }
+    };
+
+    fetchConsignmentDetails();
+  }, []);
+
   const onBarcodeScanned = async ({ data }: BarcodeScanningResult) => {
     if (!scanningEnabled) return;
     setScanningEnabled(false);
@@ -54,7 +75,7 @@ export default function Scan() {
       return;
     }
   
-    setCartonId([...cartonIds, data]);
+    setCartonId((prev) => [...prev, data]);
     console.log("ConId", data);
     console.log("Container ", cartonId);
   
@@ -95,7 +116,36 @@ export default function Scan() {
   
 
   const handleDelete = (consignmentID: number) =>{
-    console.log(consignmentID)
+    Alert.alert("Delete","Are you sure you want to delete this consignment?",[
+      {
+        text:"Cancel",
+        onPress:()=>{}
+      },
+      {
+        text:"Delete",
+        onPress: async()=>{
+          try {
+            const res = await api.post("/employee/remove_consignment_container/",{
+              consignment_id:consignmentID,
+              container_id:Number(cartonId)
+            })
+            if(res.status===200){
+              const response = await api.post("/employee/get_container_details/", {
+                container_id: Number(cartonId),
+              });
+              if (response.status === 200) {
+                setConsignmentDetails(response.data.consignments || []);
+              } else {
+                Alert.alert("Error", "Failed to fetch consignment data.");
+              }
+            }
+          } catch (error :any) {
+            console.log("Error in deleting consignment", error.response);
+            Alert.alert("Error","Error in deleting consignment")
+          }
+        }
+      }
+    ])
   }
 
   const handleNext = async()=>{
@@ -107,7 +157,7 @@ export default function Scan() {
         console.log(res?.data?.urls?.qr_code_url)
         if(res.status===200){
           router.replace({
-            pathname:"/(home-screen)/(spo)/(services)/(create-carton)/Next",
+            pathname:"/(home-screen)/(nsh)/(services)/(create-carton)/Next",
             params:{
               container_id : JSON.stringify(cartonId),
               url : JSON.stringify(res?.data?.urls?.qr_code_url)
@@ -164,7 +214,7 @@ export default function Scan() {
       {/* Header */}
       <View className="flex-row items-center mt-6">
         <TouchableOpacity
-          onPress={() => router.replace("/(home-screen)/(spo)/(services)/(create-carton)/Create")}
+          onPress={() => router.replace("/(home-screen)/(nsh)/(services)/(create-carton)/Create")}
           className="p-2 bg-[#ECECEC] rounded-full"
         >
           <Ionicons name="arrow-back-outline" size={26} color="#333" />
@@ -172,7 +222,7 @@ export default function Scan() {
         <Text className="text-xl font-semibold ml-4">Consignment Scan</Text>
         {/* Next Button */}
         <View style={{ position: "absolute", right: 20 }} className="shadow-lg">
-          <TouchableOpacity onPress={handleNext}>
+          <TouchableOpacity disabled={loadingNext} onPress={handleNext}>
             <View>
               <Text className="text-primaryColor font-semiBold text-xl">
                 {loadingNext ? "Loading.." : "Next"}

@@ -133,7 +133,7 @@ const Details = () => {
         {/* Header */}
         <View className="flex-row items-center mb-6">
           <TouchableOpacity
-            onPress={() => router.replace("/(home-screen)/(spo)/(tabs)/Home")}
+            onPress={() => router.replace("/(home-screen)/(nsh)/(tabs)/Home")}
             className="p-2 bg-[#ECECEC] rounded-full"
           >
             <Ionicons name="arrow-back-outline" size={26} color="#333" />

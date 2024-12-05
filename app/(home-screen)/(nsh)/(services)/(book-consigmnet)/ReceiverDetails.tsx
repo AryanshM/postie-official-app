@@ -110,7 +110,7 @@ export default function ReceiverDetails() {
         dispatch(setfareDetails(updatedFare));
         setLoading(false);
         // Navigate to the next screen
-        router.push("/(home-screen)/(spo)/(services)/(book-consigmnet)/ItemDetais");
+        router.push("/(home-screen)/(nsh)/(services)/(book-consigmnet)/ItemDetais");
       } else {
         Alert.alert("Error", "Unable to calculate fare. Please try again.");
         setLoading(false);
@@ -158,7 +158,7 @@ export default function ReceiverDetails() {
     }
   };
   const moveToBack = () => {
-    router.push("/(home-screen)/(spo)/(services)/(book-consigmnet)/AddressDetails");
+    router.push("/(home-screen)/(nsh)/(services)/(book-consigmnet)/AddressDetails");
   };
   return (
     <ScrollView contentContainerStyle={{ flexGrow: 1 }}>

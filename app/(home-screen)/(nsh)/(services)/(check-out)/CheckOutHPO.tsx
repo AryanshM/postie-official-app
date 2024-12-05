@@ -76,7 +76,7 @@ const CheckIn = () => {
   return (
     <View className="flex-1 bg-screenBackgroundColor px-4">
       {/* Header */}
-      <Headers heading="Check-Out Cartons" back={() => router.replace("/(home-screen)/(spo)/(tabs)/Home")} />
+      <Headers heading="Check-Out Cartons" back={() => router.replace("/(home-screen)/(ich)/(tabs)/Home")} />
 
       {/* Search Bar */}
       <View className="flex-row items-center gap-2 bg-white mt-6 py-1 px-2 rounded-md shadow-sm">
@@ -93,7 +93,7 @@ const CheckIn = () => {
       {/* Illustration and Scan Button */}
       <View className="items-center my-8">
         <TouchableOpacity
-          onPress={() => router.replace("/(home-screen)/(spo)/(services)/(check-out)/ScanHPO")}
+          onPress={() => router.replace("/(home-screen)/(ich)/(services)/(check-out)/ScanHPO")}
           className="h-24 w-24 bg-white rounded-full shadow-xl items-center justify-center"
         >
           <Image
@@ -121,7 +121,7 @@ const CheckIn = () => {
         </View>
         <TouchableOpacity
         onPress={() => {
-          router.replace("/(services)/(check-out)/ScanHPO");
+          router.replace("/(home-screen)/(ich)/(services)/(check-out)/ScanHPO");
         }}
         className="absolute bottom-10 left-6 right-6 bg-[#CD3431] py-4 rounded-lg"
         style={{

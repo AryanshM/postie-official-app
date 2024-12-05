@@ -27,9 +27,9 @@ const PrintSlip = () => {
   const router = useRouter();
 
   const banners = [
-    { source: images.printSlip1 },
-    { source: images.printSlip3 },
-    { source: images.printSlip2 },
+    { source: images.NSH_printSlip1 },
+    { source: images.NSH_printSlip2 },
+    { source: images.NSH_printSlip3 },
   ];
 
 
@@ -42,7 +42,7 @@ const PrintSlip = () => {
       if (response.status === 200) {
         setConsignmentID("");
         router.push({
-          pathname: "/(home-screen)/(spo)/(services)/(printSlip)/Details",
+          pathname: "/(home-screen)/(nsh)/(services)/(printSlip)/Details",
           params: {
             ...response.data,
             qrCode: JSON.stringify(response.data.qr_url),
@@ -86,7 +86,7 @@ const PrintSlip = () => {
       {/* Header */}
       <Headers
         heading="Print Slip"
-        back={() => router.replace("/(home-screen)/(spo)/(tabs)/Home")}
+        back={() => router.replace("/(home-screen)/(nsh)/(tabs)/Home")}
       />
       {/* Banner Section */}
       <View className="mt-6">
@@ -161,7 +161,7 @@ const PrintSlip = () => {
         <Text className="text-lg text-[#777]">OR</Text>
         <TouchableOpacity
           onPress={() =>
-            router.replace("/(home-screen)/(spo)/(services)/(book-consigmnet)/ArticleDetails")
+            router.replace("/(home-screen)/(nsh)/(services)/(book-consigmnet)/ArticleDetails")
           }
           className="mt-6"
         >

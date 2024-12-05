@@ -89,25 +89,29 @@ const Home = () => {
   ];
 
   const handleComplaints = () => {
-    router.push("/(home-screen)/(spo)/(services)/(complaints)/ComplaintStatus");
+    router.push("/(home-screen)/(nsh)/(services)/(complaints)/ComplaintStatus");
   };
 
   const handlePrintSlip = () => {
-    router.push("/(home-screen)/(spo)/(services)/(printSlip)/PrintSlip");
+    router.push("/(home-screen)/(nsh)/(services)/(printSlip)/PrintSlip");
   };
 
   const handleCarton = () => {
-    router.push("/(home-screen)/(spo)/(services)/(create-carton)/Create");
+    router.push("/(home-screen)/(nsh)/(services)/(create-carton)/Create");
   };
 
   const handleCheckIn = () => {
-    router.push("/(home-screen)/(spo)/(services)/(check-in)/CheckIn");
+    router.push("/(home-screen)/(nsh)/(services)/(check-in)/CheckIn");
   };
 
- 
-
   const handleCheckOutHPO = () => {
-    router.push("/(home-screen)/(spo)/(services)/(check-out)/CheckOutHPO");
+    router.push("/(home-screen)/(nsh)/(services)/(check-out)/CheckOutHPO");
+  };
+  const handleSorting = () => {
+    router.push("/(home-screen)/(nsh)/(services)/(secondary-sorting)/Scan");
+  };
+  const handlePreliminary = () => {
+    router.push("/(home-screen)/(nsh)/(services)/(preliminary-sorting)/Scan");
   };
 
   const services = [
@@ -117,13 +121,23 @@ const Home = () => {
       onPress: handleCarton,
     },
     {
+      title: "Secondary Sorting",
+      image: images.sortPost,
+      onPress: handleSorting,
+    },
+    {
+      title: "Preliminary Sorting",
+      image: images.preliminarySorting,
+      onPress: handlePreliminary,
+    },
+    {
       title: "Check in",
       image: images.banner3,
       onPress: handleCheckIn,
     },
-    
+
     {
-      title: "Check Out for HPO",
+      title: "Check Out for ICH",
       image: images.banner5,
       onPress: handleCheckOutHPO,
     },
@@ -137,7 +151,6 @@ const Home = () => {
       image: images.banner1,
       onPress: handleComplaints,
     },
-   
   ];
 
   const scrollViewRef = React.useRef<ScrollView>(null);
@@ -211,21 +224,26 @@ const Home = () => {
             />
             <View>
               {/* Greeting and Name */}
+              <View>
               <Text
                 className="text-white font-semibold"
                 style={[{ fontSize: isTablet ? 22 : 18 }]}
               >
                 {greeting}, {data?.first_name}!
               </Text>
-              {/* Phone Number below Greeting */}
-              <Text
-                className="text-white "
-                style={{ fontSize: isTablet ? 15 : 12 }}
-              >
-                {data?.city_district} {data?.state}
-                {"-"}
-                {String(data?.pincode)}
-              </Text>
+              </View>
+              <View>
+                {loading ? (
+                  <Text>Loading...</Text>
+                ) : (
+                  <Text
+                    className="text-white"
+                    style={{ fontSize: isTablet ? 15 : 12 }}
+                  >
+                    {data?.city_district} {data?.state} - {data?.pincode}
+                  </Text>
+                )}
+              </View>
             </View>
           </View>
 
@@ -247,7 +265,7 @@ const Home = () => {
               pagingEnabled
               onScroll={Animated.event(
                 [{ nativeEvent: { contentOffset: { x: scrollX } } }],
-                { useNativeDriver: false, listener: handleScroll },
+                { useNativeDriver: false, listener: handleScroll }
               )}
               scrollEventThrottle={16}
               showsHorizontalScrollIndicator={false}

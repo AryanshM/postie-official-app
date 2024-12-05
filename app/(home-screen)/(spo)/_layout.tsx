@@ -2,12 +2,13 @@ import { View, Text } from "react-native";
 import React from "react";
 import { Stack } from "expo-router";
 import ProtectedRoute from "@/components/ProtectedRoute";
+
 const _layout = () => {
-  return( 
-  <ProtectedRoute allowedType="spo">
-   <Stack screenOptions={{ headerShown: false }}></Stack>;
-  </ProtectedRoute>
-  )
+  return (
+    <ProtectedRoute allowedType="spo">
+      <Stack screenOptions={{ headerShown: false }} />
+    </ProtectedRoute>
+  );
 };
 
 export default _layout;

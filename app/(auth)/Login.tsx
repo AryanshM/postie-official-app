@@ -46,10 +46,6 @@ const Index = () => {
 
       if (response.status === 200) {
         const { access, refresh, type } = response.data;
-
-        console.log("Access:", access);
-        console.log("Refresh:", refresh);
-        console.log("Type:", type);
         await SecureStore.setItemAsync("accessToken", access);
         await SecureStore.setItemAsync("refreshToken", refresh);
         await SecureStore.setItemAsync("type", type);
@@ -61,6 +57,9 @@ const Index = () => {
         }
         else if( type === "ich"){
           router.replace("/(home-screen)/(ich)/(tabs)/Home");
+        }
+        else if(type === "nsh"){
+          router.replace("/(home-screen)/(nsh)/(tabs)/Home");
         }
 
       } else {

@@ -105,7 +105,7 @@ export default function Pay() {
         heading="Complete Your Payment"
         subheading="A few steps away from dispatching your parcel!"
         handleBack={() =>
-          router.push("/(home-screen)/(hpo)/(services)/(book-consigmnet)/ItemDetais")
+          router.push("/(home-screen)/(ich)/(services)/(book-consigmnet)/ItemDetais")
         }
       />
 

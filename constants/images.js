@@ -32,6 +32,15 @@ import sortPost from "../assets/images/sortPost.png";
 import hpo_printSlip1 from "../assets/images/hpo_printSlip1.png";
 import hpo_printSlip2 from "../assets/images/hpo_printSlip2.png";
 import hpo_printSlip3 from "../assets/images/hpo_printSlip3.png";
+import ISH_printSlip1 from "../assets/images/ICH_printSlip1.png";
+import ISH_printSlip2 from "../assets/images/ICH_printSlip2.png";
+import ISH_printSlip3 from "../assets/images/ICH_printSlip3.png";
+import NSH_printSlip1 from "../assets/images/NSH_printSlip1.png";
+import NSH_printSlip2 from "../assets/images/NSH_printSlip2.png";
+import NSH_printSlip3 from "../assets/images/NSH_printSlip3.png";
+import preliminarySorting from "../assets/images/preliminarySorting.png";
+
+
 const images = {
   delivery,
   splash,
@@ -66,5 +75,12 @@ const images = {
   hpo_printSlip1,
   hpo_printSlip2,
   hpo_printSlip3,
+  ISH_printSlip1,
+  ISH_printSlip2,
+  ISH_printSlip3,
+  NSH_printSlip1,
+  NSH_printSlip2,
+  NSH_printSlip3,
+  preliminarySorting
 };
 export default images;

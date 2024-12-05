@@ -31,19 +31,9 @@ const Index = () => {
     }
   }
 
-  const checkAccessToken = async () => {
-    const accessTok = await SecureStore.getItemAsync("accessToken");
+  
 
-    if (accessTok && isTokenExpired(accessTok)) {
-      console.log("Expired");
-    } else {
-      console.log("Not expired");
-    }
-  };
-
-  useEffect(() => {
-    checkAccessToken();
-  }, []);
+  
 
   const refreshAccessToken = async ()=>{
     const refreshToken = await SecureStore.getItemAsync("refreshToken")
@@ -53,7 +43,7 @@ const Index = () => {
           refresh : refreshToken
         }) 
         const newAcessToken = response.data.access;
-        console.log("AcessToken at index is ->" , newAcessToken)
+       
         await SecureStore.setItemAsync("accessToken",newAcessToken)
         return true;
       } catch (error) {
@@ -66,45 +56,44 @@ const Index = () => {
   
   const checkTokens = async () => {
     setLoading(true);
-    const refreshToken = await SecureStore.getItemAsync("refreshToken");
-    const accessToken = await SecureStore.getItemAsync("accessToken");
-    const type = await SecureStore.getItemAsync("type");
-    if (accessToken && !isTokenExpired(accessToken) && type === "spo") {
-      router.replace("/(home-screen)/(spo)/(tabs)/Home"); 
-    } 
-    else if(accessToken && !isTokenExpired(accessToken) && type === "hpo"){
-      router.replace("/(home-screen)/(hpo)/(tabs)/Home"); 
-    }
-    else if(accessToken && !isTokenExpired(accessToken) && type === "ich"){
-      router.replace("/(home-screen)/(ich)/(tabs)/Home"); 
-    }
-
-
-    
-    
-    else if (refreshToken) {
-      const refreshed = await refreshAccessToken();
-      if (refreshed) {
-        const newAccessToken = await SecureStore.getItemAsync("accessToken");
-        const newType = await SecureStore.getItemAsync("type");
-        if (newAccessToken && newType === "spo") {
-          router.replace("/(home-screen)/(spo)/(tabs)/Home"); 
-        } 
-        else if(newAccessToken && newType === "hpo"){
-          router.replace("/(home-screen)/(hpo)/(tabs)/Home"); 
+    try {
+      const refreshToken = await SecureStore.getItemAsync("refreshToken");
+      const accessToken = await SecureStore.getItemAsync("accessToken");
+      const type = await SecureStore.getItemAsync("type");
+  
+      if (accessToken && !isTokenExpired(accessToken)) {
+        if (type === "spo") router.replace("/(home-screen)/(spo)/(tabs)/Home");
+        else if (type === "hpo") router.replace("/(home-screen)/(hpo)/(tabs)/Home");
+        else if (type === "ich") router.replace("/(home-screen)/(ich)/(tabs)/Home");
+        else if (type === "nsh") router.replace("/(home-screen)/(nsh)/(tabs)/Home");
+      } else if (refreshToken) {
+        const refreshed = await refreshAccessToken();
+        if (refreshed) {
+          const newAccessToken = await SecureStore.getItemAsync("accessToken");
+          const newType = await SecureStore.getItemAsync("type");
+          if (newAccessToken && newType === "spo") {
+            router.replace("/(home-screen)/(spo)/(tabs)/Home");
+          } else if (newAccessToken && newType === "hpo") {
+            router.replace("/(home-screen)/(hpo)/(tabs)/Home");
+          } else if (newAccessToken && newType === "ich") {
+            router.replace("/(home-screen)/(ich)/(tabs)/Home");
+          } else if (newAccessToken && newType === "nsh") {
+            router.replace("/(home-screen)/(nsh)/(tabs)/Home");
+          }
+        } else {
+          router.replace("/(auth)/Login");
         }
-        else if(newAccessToken && newType === "ich"){
-          router.replace("/(home-screen)/(ich)/(tabs)/Home"); 
+      } else {
+        router.replace("/(auth)/Login");
       }
-       
-    } 
-    else {
-
-      router.replace("/(auth)/Login"); 
-    }
-     setLoading(false);
+    } catch (error) {
+      console.log("Error checking tokens:", error);
+      router.replace("/(auth)/Login");
+    } finally {
+      setLoading(false);
     }
   };
+  
 
   useEffect(() => {
     checkTokens();

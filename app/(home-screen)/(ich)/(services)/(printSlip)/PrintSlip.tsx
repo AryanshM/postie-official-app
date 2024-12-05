@@ -27,9 +27,9 @@ const PrintSlip = () => {
   const router = useRouter();
 
   const banners = [
-    { source: images.hpo_printSlip1 },
-    { source: images.hpo_printSlip2 },
-    { source: images.hpo_printSlip3 },
+    { source: images.ISH_printSlip1 },
+    { source: images.ISH_printSlip2 },
+    { source: images.ISH_printSlip3 },
   ];
 
 

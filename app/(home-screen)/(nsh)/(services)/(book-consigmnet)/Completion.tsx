@@ -5,7 +5,7 @@ import { useRouter } from "expo-router";
 const OrderCompletedScreen = () => {
   const router = useRouter();
   const moveToNext = () => {
-    router.push("/(home-screen)/(spo)/(tabs)/Home");
+    router.push("/(home-screen)/(nsh)/(tabs)/Home");
   };
   return (
     <View className="flex-1 justify-center items-center bg-gray-50">
