@@ -18,11 +18,25 @@ const Index = () => {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
+ 
   const router = useRouter();
 
   const submitId = async () => {
     setLoading(true);
+    const acessToken = await SecureStore.getItemAsync("accessToken");
+    const refreshToken = await SecureStore.getItemAsync("refreshToken");
+    const type = await SecureStore.getItemAsync("type");
+
+    if(acessToken){
+      await SecureStore.deleteItemAsync("accessToken");
+    }
+    if(refreshToken){
+      await SecureStore.deleteItemAsync("refreshToken");
+    }
+    if(type){
+      await SecureStore.deleteItemAsync("type");
+    }
+
     const url = "https://post.rootski.live";
     try {
       const response = await axios.post(`${url}/employee/employee_login/`, {
@@ -42,6 +56,13 @@ const Index = () => {
         if (type === "spo") {
           router.replace("/(home-screen)/(spo)/(tabs)/Home");
         }
+        else if(type === "hpo"){
+          router.replace("/(home-screen)/(hpo)/(tabs)/Home");
+        }
+        else if( type === "ich"){
+          router.replace("/(home-screen)/(ich)/(tabs)/Home");
+        }
+
       } else {
         Alert.alert("Error", "Something went wrong");
         setLoading(false);

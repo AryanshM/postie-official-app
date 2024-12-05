@@ -20,10 +20,12 @@ const width = Dimensions.get("window").width;
 
 const Create = () => {
   const [loading, setLoading] = useState(false);
-  const [todayContainers, setTodayContainers] = useState([]);
+  const [todayContainers, setTodayContainers] = useState<Container[]>([]);
   const [contentLoading, setContentLoading] = useState(false);
   const router = useRouter();
   const isTablet = width > 600;
+  const [qr, setQr] = useState<string | null>(null);
+
 
   useEffect(() => {
     const fetchTodayContainers = async () => {
@@ -42,19 +44,53 @@ const Create = () => {
     fetchTodayContainers();
   }, []);
 
+  
+  interface Container {
+    container_id: number;
+    created_at: string;
+    going_to: string;
+    consignments: any[];
+    qr?: {
+      qr_url?: string;
+    };
+  }
+
+  const openCarton = async (cartonId: number) => {
+    router.push({
+      pathname: "/(home-screen)/(spo)/(services)/(create-carton)/Scan",
+      params: {
+        CartonId: JSON.stringify(cartonId),
+      },
+  });
+  }
+ 
+
   // Render each carton card
   const renderTodayCartons = ({ item }) => (
+    <TouchableOpacity
+      onPress={() => {
+        openCarton(item.container_id);
+      }}
+    >
     <View
       className={`${
         isTablet ? "w-72 h-[40%]" : "w-52  h-[45%]"
       } bg-white p-4 m-2 rounded-lg shadow-md`}
     >
       {/* QR Image */}
-      <Image
+      {item?.qr?.qr_url ? (<Image
         source={{ uri: item?.qr?.qr_url }}
         className="w-full h-36 rounded-md mb-4"
         resizeMode="contain"
-      />
+      />):(
+        <>
+        <View className="w-full h-36 flex items-center justify-center bg-screenBackgroundColor rounded-md mb-4" >
+        <Text className="text-center font-bold items-center flex  justify-center text-gray-500">No QR Code</Text>
+        </View>
+        </>
+        
+      )}
+      
       {/* Card Content */}
       <View>
         <Text className="text-lg font-bold text-gray-800 text-center">
@@ -71,6 +107,7 @@ const Create = () => {
         </Text>
       </View>
     </View>
+    </TouchableOpacity>
   );
 
   const handleCreateCartonScreen = async () => {
@@ -106,7 +143,7 @@ const Create = () => {
   return (
     <View className="flex-1 bg-gray-50 px-4">
       {/* Header */}
-      <Headers heading="Create Carton" back={() => router.back()} />
+      <Headers heading="Create Carton" back={() => router.push("/(home-screen)/(spo)/(tabs)/Home")} />
 
       {/* Search Bar */}
       <View

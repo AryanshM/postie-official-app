@@ -237,10 +237,11 @@ const Home = () => {
       </View>
 
       {/* Main Content Section */}
-      <View className="flex-1 bg-[#F5F5F5] -mt-[7%] rounded-tl-[7%] pt-6  shadow-md">
-        <ScrollView>
+     <View className="flex-1 bg-screenBackgroundColor -mt-[7%] rounded-tl-[7%] pt-6 shadow-md">
+     <ScrollView className="rounded-3xl" contentContainerStyle={{ flexGrow: 1 }}>
+
           {/* Banner Section */}
-          <View className="flex-1 mt-8 mx-1 bg-[#F5F5F5]">
+          <View className="flex-1 mt-8   bg-[#F5F5F5]">
             <ScrollView
               ref={scrollViewRef}
               horizontal
