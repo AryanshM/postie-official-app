@@ -21,7 +21,7 @@ import axios from "axios";
 
 export default function ReceiverDetails() {
   const { width } = Dimensions.get("window");
-  const isTablet = width > 600; // Check if the device is a tablet
+  const isTablet = width > 600;
   const [loading, setLoading] = useState(false);
   const { data } = useSelector((state: any) => state.userData);
 
@@ -110,7 +110,7 @@ export default function ReceiverDetails() {
         dispatch(setfareDetails(updatedFare));
         setLoading(false);
         // Navigate to the next screen
-        router.push("/(services)/(book-consigmnet)/ItemDetais");
+        router.push("/(home-screen)/(spo)/(services)/(book-consigmnet)/ItemDetais");
       } else {
         Alert.alert("Error", "Unable to calculate fare. Please try again.");
         setLoading(false);
@@ -158,7 +158,7 @@ export default function ReceiverDetails() {
     }
   };
   const moveToBack = () => {
-    router.push("/(services)/(book-consigmnet)/AddressDetails");
+    router.push("/(home-screen)/(spo)/(services)/(book-consigmnet)/AddressDetails");
   };
   return (
     <ScrollView contentContainerStyle={{ flexGrow: 1 }}>

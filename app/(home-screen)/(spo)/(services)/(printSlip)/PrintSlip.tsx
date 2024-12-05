@@ -161,7 +161,7 @@ const PrintSlip = () => {
         <Text className="text-lg text-[#777]">OR</Text>
         <TouchableOpacity
           onPress={() =>
-            router.replace("/(services)/(book-consigmnet)/ArticleDetails")
+            router.replace("/(home-screen)/(spo)/(services)/(book-consigmnet)/ArticleDetails")
           }
           className="mt-6"
         >

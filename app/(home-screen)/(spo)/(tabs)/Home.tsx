@@ -89,25 +89,25 @@ const Home = () => {
   ];
 
   const handleComplaints = () => {
-    router.push("/(services)/(complaints)/ComplaintStatus");
+    router.push("/(home-screen)/(spo)/(services)/(complaints)/ComplaintStatus");
   };
 
   const handlePrintSlip = () => {
-    router.push("/(services)/(printSlip)/PrintSlip");
+    router.push("/(home-screen)/(spo)/(services)/(printSlip)/PrintSlip");
   };
 
   const handleCarton = () => {
-    router.push("/(services)/(create-carton)/Create");
+    router.push("/(home-screen)/(spo)/(services)/(create-carton)/Create");
   };
 
   const handleCheckIn = () => {
-    router.push("/(services)/(check-in)/CheckIn");
+    router.push("/(home-screen)/(spo)/(services)/(check-in)/CheckIn");
   };
 
  
 
   const handleCheckOutHPO = () => {
-    router.push("/(services)/(check-out)/CheckOutHPO");
+    router.push("/(home-screen)/(spo)/(services)/(check-out)/CheckOutHPO");
   };
 
   const services = [

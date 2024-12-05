@@ -107,7 +107,7 @@ export default function Scan() {
         console.log(res?.data?.urls?.qr_code_url)
         if(res.status===200){
           router.replace({
-            pathname:"/(services)/(create-carton)/Next",
+            pathname:"/(home-screen)/(spo)/(services)/(create-carton)/Next",
             params:{
               container_id : JSON.stringify(cartonId),
               url : JSON.stringify(res?.data?.urls?.qr_code_url)
@@ -164,7 +164,7 @@ export default function Scan() {
       {/* Header */}
       <View className="flex-row items-center mt-6">
         <TouchableOpacity
-          onPress={() => router.replace("/(services)/(create-carton)/Create")}
+          onPress={() => router.replace("/(home-screen)/(spo)/(services)/(create-carton)/Create")}
           className="p-2 bg-[#ECECEC] rounded-full"
         >
           <Ionicons name="arrow-back-outline" size={26} color="#333" />

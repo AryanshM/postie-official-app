@@ -87,7 +87,7 @@ export default function Pay() {
           "Payment Successful",
           "Your payment was completed successfully!",
         );
-        router.push("/(services)/(book-consigmnet)/Completion");
+        router.push("/(home-screen)/(spo)/(services)/(book-consigmnet)/Completion");
       } else {
         Alert.alert("Payment Failed", "Please try again later.");
       }
@@ -105,7 +105,7 @@ export default function Pay() {
         heading="Complete Your Payment"
         subheading="A few steps away from dispatching your parcel!"
         handleBack={() =>
-          router.push("/(services)/(book-consigmnet)/ItemDetais")
+          router.push("/(home-screen)/(spo)/(services)/(book-consigmnet)/ItemDetais")
         }
       />
 

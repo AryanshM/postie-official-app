@@ -93,7 +93,7 @@ const CheckIn = () => {
       {/* Illustration and Scan Button */}
       <View className="items-center my-8">
         <TouchableOpacity
-          onPress={() => router.replace("/(services)/(check-in)/Scan")}
+          onPress={() => router.replace("/(home-screen)/(spo)/(services)/(check-in)/Scan")}
           className="h-24 w-24 bg-white rounded-full shadow-md items-center justify-center"
         >
           <Image

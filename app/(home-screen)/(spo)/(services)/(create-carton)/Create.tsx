@@ -79,7 +79,7 @@ const Create = () => {
       const response = await api.post("/employee/create_container/");
       if (response.status === 200) {
         router.push({
-          pathname: "/(services)/(create-carton)/Scan",
+          pathname: "/(home-screen)/(spo)/(services)/(create-carton)/Scan",
           params: {
             CartonId: JSON.stringify(response?.data?.container_id),
           },

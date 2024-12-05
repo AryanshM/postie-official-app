@@ -95,6 +95,7 @@ export default function Scan() {
   if (!permission) {
     return (
       <View className="flex-1 items-center justify-center bg-gray-50">
+        <Headers heading="Check-In Cartons" back={() => router.replace("/(home-screen)/(spo)/(services)/(check-in)/CheckIn")} />
         <Text className="text-2xl font-bold text-primaryColor mb-4">Cartons</Text>
         <Text className="text-gray-600 text-center mb-6">
           Camera access is required to scan QR codes.

@@ -11,7 +11,7 @@ const OrderCompletedScreen = () => {
     <View className="flex-1 justify-center items-center bg-gray-50">
       {/* Celebration Animation */}
       <LottieView
-        source={require("../../../assets/images/orderCompletion.json")}
+        source={require("../../../../../assets/images/orderCompletion.json")}
         autoPlay
         loop={true}
         style={{ width: 400, height: 350 }}

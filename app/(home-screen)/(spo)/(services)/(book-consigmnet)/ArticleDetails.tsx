@@ -62,7 +62,7 @@ export default function ArticleDetails() {
     }
 
     dispatch(setarticleDetails(articleDetails));
-    router.push("/(services)/(book-consigmnet)/AddressDetails");
+    router.push("/(home-screen)/(spo)/(services)/(book-consigmnet)/AddressDetails");
   };
 
   return (
