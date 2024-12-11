@@ -61,6 +61,9 @@ const Index = () => {
         else if(type === "nsh"){
           router.replace("/(home-screen)/(nsh)/(tabs)/Home");
         }
+        else if(type === "postman"){
+          router.replace("/(home-screen)/(postman)/(tabs)/Home");
+        }
 
       } else {
         Alert.alert("Error", "Something went wrong");
