@@ -46,11 +46,11 @@ const TabLayout = () => {
         component={Home}
         options={{ headerShown: false }}
       />
-      <Tab.Screen
+      {/* <Tab.Screen
         name="Create Package"
         component={CreatePackage}
         options={{ headerShown: false }}
-      />
+      /> */}
       <Tab.Screen
         name="My Cartons"
         component={MyCartons}

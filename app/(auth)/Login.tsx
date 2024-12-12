@@ -49,6 +49,7 @@ const Index = () => {
         await SecureStore.setItemAsync("accessToken", access);
         await SecureStore.setItemAsync("refreshToken", refresh);
         await SecureStore.setItemAsync("type", type);
+        
         if (type === "spo") {
           router.replace("/(home-screen)/(spo)/(tabs)/Home");
         }

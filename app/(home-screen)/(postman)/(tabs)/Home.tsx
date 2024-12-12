@@ -23,6 +23,7 @@ import ListOfConsignment from "../assets/listOfConsignment.png";
 import { useFonts } from "expo-font";
 
 const Home = () => {
+  console.log("loaded")
   const router = useRouter();
   const [fontsLoaded] = useFonts({
     RobotoBold: require("../../../..//assets/fonts/Roboto-Bold.ttf"),
@@ -100,7 +101,7 @@ const Home = () => {
           {/* Greeting and Name */}
           <Text
             className="font-semibold"
-            style={[{ fontSize: 18, fontFamily: "PoppinsBold" }]}
+            style={[{ fontSize: 16, fontFamily: "PoppinsBold" }]}
           >
             {greeting}, {data.first_name ? data.first_name : "Aryansh"}!
           </Text>
@@ -122,9 +123,9 @@ const Home = () => {
         />
       </View>
 
-      <View className="items-center">
+      <View className="items-center w-full">
         <Text
-          className="text-center text-2xl"
+          className="text-center text-xl"
           style={{ fontFamily: "PoppinsBold" }}
         >
           Services for you
@@ -134,8 +135,8 @@ const Home = () => {
         <TouchableOpacity onPress={() => handleScan()}>
           <View className="items-center mx-6">
             <Image source={scanConsignment} style={{ width: 60, height: 60 }} />
-            <Text style={{ fontFamily: "PoppinsRegular" }}>Scan</Text>
-            <Text style={{ fontFamily: "PoppinsRegular" }}>Consignment</Text>
+            <Text style={{ fontFamily: "PoppinsRegular", fontSize:12 }}>Scan</Text>
+            <Text style={{ fontFamily: "PoppinsRegular", fontSize:12 }}>Consignment</Text>
           </View>
         </TouchableOpacity>
 
@@ -145,16 +146,16 @@ const Home = () => {
               source={ListOfConsignment}
               style={{ width: 60, height: 60 }}
             />
-            <Text style={{ fontFamily: "PoppinsRegular" }}>List of</Text>
-            <Text style={{ fontFamily: "PoppinsRegular" }}>Consignment</Text>
+            <Text style={{ fontFamily: "PoppinsRegular" , fontSize:12 }}>List of</Text>
+            <Text style={{ fontFamily: "PoppinsRegular" , fontSize:12}}>Consignment</Text>
           </View>
         </TouchableOpacity>
 
         <TouchableOpacity onPress={() => handleDeliver()}>
           <View className="items-center mx-6">
             <Image source={confirmDelivery} style={{ width: 60, height: 60 }} />
-            <Text style={{ fontFamily: "PoppinsRegular" }}>Confirm</Text>
-            <Text style={{ fontFamily: "PoppinsRegular" }}>Delivery</Text>
+            <Text style={{ fontFamily: "PoppinsRegular" , fontSize:12}}>Confirm</Text>
+            <Text style={{ fontFamily: "PoppinsRegular" , fontSize:12}}>Delivery</Text>
           </View>
         </TouchableOpacity>
       </View>

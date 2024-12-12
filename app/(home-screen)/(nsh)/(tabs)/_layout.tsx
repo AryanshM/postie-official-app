@@ -22,9 +22,9 @@ const TabLayout = () => {
           if (route.name === "Home") {
             return <FontAwesome name="home" size={24} color={color} />;
           }
-          if (route.name === "Create Package") {
-            return <Feather name="package" size={24} color={color} />;
-          }
+          // if (route.name === "Create Package") {
+          //   return <Feather name="package" size={24} color={color} />;
+          // }
           if (route.name === "My Cartons") {
             return (
               <MaterialCommunityIcons name="truck" size={24} color={color} />
@@ -46,11 +46,11 @@ const TabLayout = () => {
         component={Home}
         options={{ headerShown: false }}
       />
-      <Tab.Screen
+      {/* <Tab.Screen
         name="Create Package"
         component={CreatePackage}
         options={{ headerShown: false }}
-      />
+      /> */}
       <Tab.Screen
         name="My Cartons"
         component={MyCartons}

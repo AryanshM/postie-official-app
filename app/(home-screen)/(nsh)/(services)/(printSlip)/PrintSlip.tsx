@@ -158,8 +158,8 @@ const PrintSlip = () => {
 
       {/* OR Section */}
       <View className="items-center mt-8">
-        <Text className="text-lg text-[#777]">OR</Text>
-        <TouchableOpacity
+        {/* <Text className="text-lg text-[#777]">OR</Text> */}
+        {/* <TouchableOpacity
           onPress={() =>
             router.replace("/(home-screen)/(nsh)/(services)/(book-consigmnet)/ArticleDetails")
           }
@@ -168,7 +168,7 @@ const PrintSlip = () => {
           <Text className="text-lg text-[#CD3431] underline">
             Create New Consignment →
           </Text>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
       </View>
     </View>
   );

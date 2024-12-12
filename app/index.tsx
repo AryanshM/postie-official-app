@@ -66,6 +66,7 @@ const Index = () => {
         else if (type === "hpo") router.replace("/(home-screen)/(hpo)/(tabs)/Home");
         else if (type === "ich") router.replace("/(home-screen)/(ich)/(tabs)/Home");
         else if (type === "nsh") router.replace("/(home-screen)/(nsh)/(tabs)/Home");
+        else if (type === "postman") router.replace("/(home-screen)/(postman)/(tabs)/Home");
       } else if (refreshToken) {
         const refreshed = await refreshAccessToken();
         if (refreshed) {

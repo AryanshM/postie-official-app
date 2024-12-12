@@ -156,20 +156,7 @@ const PrintSlip = () => {
         </TouchableOpacity>
       </View>
 
-      {/* OR Section */}
-      <View className="items-center mt-8">
-        <Text className="text-lg text-[#777]">OR</Text>
-        <TouchableOpacity
-          onPress={() =>
-            router.replace("/(home-screen)/(ich)/(services)/(book-consigmnet)/ArticleDetails")
-          }
-          className="mt-6"
-        >
-          <Text className="text-lg text-[#CD3431] underline">
-            Create New Consignment →
-          </Text>
-        </TouchableOpacity>
-      </View>
+      
     </View>
   );
 };

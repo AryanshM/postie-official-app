@@ -15,7 +15,7 @@ import { useRouter } from "expo-router";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchData } from "@/redux/slices/userDataSlice";
 import store from "@/redux/store";
-
+import frontBanner from "./frontBanner.png"
 const { width } = Dimensions.get("window");
 
 const Home = () => {
@@ -239,18 +239,24 @@ const Home = () => {
                   <Text
                     className="text-white"
                     style={{ fontSize: isTablet ? 15 : 12 }}
-                  >
-                    {data?.city_district} {data?.state} - {data?.pincode}
+                  > <Text className="font-bold">NSH</Text> {data?.city_district} {data?.state} - {data?.pincode}
                   </Text>
                 )}
               </View>
             </View>
+            
+
           </View>
+          
 
           {/* Right Section: Notification Icon */}
           <View className="flex justify-center items-center ">
             <Ionicons name="notifications-outline" size={24} color="#FFF8F2" />
           </View>
+        </View>
+        <View className="items-center w-full mt-1">
+          <Text className="text-white font-semibold text-xl text-center">All-In-One Access</Text>
+          <Text className="text-white font-semibold text-xl text-center">Simplify your Day</Text>
         </View>
       </View>
 
@@ -258,46 +264,9 @@ const Home = () => {
       <View className="flex-1 bg-[#F5F5F5] -mt-[7%] rounded-tl-[7%] pt-6  shadow-md">
         <ScrollView>
           {/* Banner Section */}
-          <View className="flex-1 mt-8 mx-1 bg-[#F5F5F5]">
-            <ScrollView
-              ref={scrollViewRef}
-              horizontal
-              pagingEnabled
-              onScroll={Animated.event(
-                [{ nativeEvent: { contentOffset: { x: scrollX } } }],
-                { useNativeDriver: false, listener: handleScroll }
-              )}
-              scrollEventThrottle={16}
-              showsHorizontalScrollIndicator={false}
-            >
-              {banners.map((banner, index) => (
-                <View
-                  key={index}
-                  style={{
-                    width: width,
-
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                >
-                  <Banner {...banner} />
-                </View>
-              ))}
-            </ScrollView>
-
-            {/* Indicators */}
-            <View className="flex-row justify-center my-3">
-              {banners.map((_, index) => (
-                <View
-                  key={index}
-                  className={`w-2.5 h-2.5 rounded-full mx-1 ${
-                    index === activeIndex ? "bg-primaryColor" : "bg-gray-300"
-                  }`}
-                />
-              ))}
-            </View>
+          <View className="w-full p-1">
+            <Image className="w-full h-52" source={frontBanner}></Image>
           </View>
-
           {/* Services Section */}
           <View className="flex-wrap flex-row justify-between px-4">
             {services.map((service, index) => (
